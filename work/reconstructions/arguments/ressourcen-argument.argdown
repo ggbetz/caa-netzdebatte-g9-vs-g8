@@ -1,0 +1,59 @@
+/*
+  Logical reconstruction: <Ressourcen-Argument>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  A.6 (c) of the RFC 0001 choice-2 split (haug:19-23).
+*/
+
+<Ressourcen-Argument> {implicit_premises: [6,8]}
+
+(1) Die Zeit und das Geld, die für die Rückkehr zu G9 verwendet würden, können effektiver genutzt werden – etwa, um die z.T. völlig überhastet eingeführten G8-Lehrpläne zu optimieren.
+{
+  formula: "lehrplan-optimierung-effektiver"
+  declarations:
+    "(declare-const lehrplan-optimierung-effektiver Bool)": "die Ressourcen der G9-Rueckkehr koennten effektiver zur Optimierung der G8-Lehrplaene genutzt werden"
+}
+(2) Die Zeit und das Geld, die für die Rückkehr zu G9 verwendet würden, könnten auch dafür verwendet werden, Schulleiter/-innen und Lehrer/-innen besser auszubilden – auch im Hinblick auf die Digitalisierung des Unterrichts.
+{
+  formula: "lehrerbildung-moeglich"
+  declarations:
+    "(declare-const lehrerbildung-moeglich Bool)": "die Ressourcen der G9-Rueckkehr koennten effektiver zur besseren Ausbildung von Schulleitungen und Lehrkraeften (inkl. Digitalisierung) verwendet werden"
+}
+(3) Sind die Pädagog/-innen gut ausgebildet und motiviert, dann leisten sie auch guten Unterricht; motiviert können sie nur sein, wenn sie nicht überfordert sind.
+{
+  formula: "(=> lehrerbildung-moeglich ausbildung-wirksam)"
+  declarations:
+    "(declare-const ausbildung-wirksam Bool)": "die bessere Ausbildung der Lehrkraefte ist eine wirksame Verbesserungsmassnahme fuer den Unterricht (gut ausgebildete und nicht ueberforderte, also motivierte Lehrkraefte leisten guten Unterricht)"
+}
+-- {"from": [2,3], "scheme": "Wirksamkeit der Lehrkräftebildung"} --
+(4) Die bessere Ausbildung der Lehrkräfte ist eine wirksame Verbesserungsmaßnahme für den Unterricht.
+{
+  formula: "ausbildung-wirksam"
+}
+-- {"from": [1,2,4], "scheme": "Zusammenfassung der wirksameren Verwendungen"} --
+(5) Es gibt wirksamere Verwendungen der Zeit und des Geldes, die für die Rückkehr zu G9 verwendet würden: die Optimierung der G8-Lehrpläne, die bessere Ausbildung der Lehrkräfte und die Digitalisierung des Unterrichts.
+{
+  formula: "(and lehrplan-optimierung-effektiver (and lehrerbildung-moeglich ausbildung-wirksam))"
+}
+(6) Zeit und Geld, die wirksamer investiert werden könnten, gehören nicht in die weniger wirksame Verwendung; dort werden sie verschwendet.  // unexprimiertes Knappe-Mittel-Prinzip
+{
+  formula: "(=> (and lehrplan-optimierung-effektiver (and lehrerbildung-moeglich ausbildung-wirksam)) ressourcen-verschwendet)"
+  declarations:
+    "(declare-const ressourcen-verschwendet Bool)": "die Rueckkehr zu G9 verschwendet knappe Ressourcen, die wirksamer eingesetzt werden koennten"
+}
+-- {"from": [5,6], "scheme": "Effizienz-Abwägung bei knappen Mitteln"} --
+(7) Die Rückkehr zu G9 verschwendet knappe Ressourcen, die wirksamer in die Optimierung der G8-Lehrpläne, die Ausbildung der Lehrkräfte und die Digitalisierung investiert werden könnten.
+{
+  formula: "ressourcen-verschwendet"
+}
+(8) Eine Maßnahme, die knappe Ressourcen verschwendet, die wirksamer eingesetzt werden könnten, darf nicht ergriffen werden.  // unexprimierte Brücke von der Ressourcenverschwendung zum Sollen
+{
+  formula: "(=> ressourcen-verschwendet g9-rueckkehr-verboten)"
+  declarations:
+    "(declare-const g9-rueckkehr-verboten Bool)": "die Rueckkehr zu G9 darf nicht ergriffen werden"
+}
+-- {"from": [7,8], "scheme": "Schluss auf das Unterlassen"} --
+(9) [G9-Rückkehr darf nicht ergriffen werden]: Die Rückkehr zu G9 darf nicht ergriffen werden.
+{
+  formula: "g9-rueckkehr-verboten"
+}
+  +> [Pro-G8 These]

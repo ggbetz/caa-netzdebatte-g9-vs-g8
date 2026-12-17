@@ -1,0 +1,54 @@
+/*
+  Logical reconstruction: <Lehrermangel verschärft>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  A.6(b): RFC 0001 choice 2 splits Haug's paragraph into three argument nodes.
+*/
+
+<Lehrermangel verschärft> {implicit_premises: [5,7]}
+
+(1) Die Rückkehr zu G9 belastet Lehrkräfte und Schulleitungen: Es müssen erneut Lehrpläne erarbeitet und Schulbücher gedruckt werden.
+{
+  formula: "belastet_lehrkraefte"
+  declarations:
+    "(declare-const belastet_lehrkraefte Bool)": "die Rückkehr zu G9 belastet Lehrkräfte und Schulleitungen (neue Lehrpläne, neuer Schulbuchdruck)"
+}
+(2) Durch die Rückkehr bleiben die Schüler/-innen wieder ein Jahr länger an den Schulen, so dass ein Jahr mehr Schüler/-innen zu unterrichten sind.
+{
+  formula: "mehr_schueler"
+  declarations:
+    "(declare-const mehr_schueler Bool)": "durch die Rückkehr zu G9 sind ein Jahr mehr Schüler/-innen zu unterrichten"
+}
+(3) Deutschland leidet ohnehin unter akutem Lehrer/-innenmangel, und die Zahl der Abiturient/-innen steigt seit Jahren: Mehr als die Hälfte eines Jahrgangs legt inzwischen die Hochschulreife ab, Tendenz steigend.
+{
+  formula: "system_unter_druck"
+  declarations:
+    "(declare-const system_unter_druck Bool)": "das Schulsystem leidet ohnehin unter akutem Lehrer/-innenmangel und steigenden Abiturient/-innenzahlen"
+}
+-- {"from": [1,2,3], "scheme": "Praktischer Schluss von der Systembelastung"} --
+(4) Die Rückkehr zu G9 verschärft die Belastung eines Systems, das ohnehin unter akutem Lehrermangel und steigenden Abiturientenzahlen leidet.
+{
+  formula: "(and belastet_lehrkraefte (and mehr_schueler system_unter_druck))"
+}
+(5) Ein System, das ohnehin unter akutem Lehrermangel und steigenden Abiturientenzahlen leidet, verkraftet keine zusätzliche Belastung durch neue Lehrpläne und mehr zu unterrichtende Schüler/-innen.  // unexprimiertes Verträglichkeitsprinzip
+{
+  formula: "(=> (and system_unter_druck (and belastet_lehrkraefte mehr_schueler)) nicht_verkraftbar)"
+  declarations:
+    "(declare-const nicht_verkraftbar Bool)": "das System verkraftet diese zusätzliche Belastung nicht"
+}
+-- {"from": [4,5], "scheme": "Instanziierung eines Prinzips"} --
+(6) Die Rückkehr zu G9 belastet ein System über das hinaus, was es verkraften kann.
+{
+  formula: "(and (and belastet_lehrkraefte mehr_schueler) (and system_unter_druck nicht_verkraftbar))"
+}
+(7) Eine Maßnahme, die ein System über das hinaus belastet, was es verkraften kann, darf nicht ergriffen werden.  // unexprimiertes praktisches Prinzip
+{
+  formula: "(=> (and (and belastet_lehrkraefte mehr_schueler) (and system_unter_druck nicht_verkraftbar)) rueckkehr_verboten)"
+  declarations:
+    "(declare-const rueckkehr_verboten Bool)": "die Rückkehr zu G9 darf nicht ergriffen werden"
+}
+-- {"from": [6,7], "scheme": "Subsumtion unter ein praktisches Prinzip"} --
+(8) [Keine Rückkehr zu G9 wegen des Lehrermangels]: Die Rückkehr zu G9 darf nicht ergriffen werden.
+{
+  formula: "rueckkehr_verboten"
+}
+  +> [Pro-G8 These]

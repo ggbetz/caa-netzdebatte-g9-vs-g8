@@ -1,0 +1,61 @@
+/*
+  Logical reconstruction: <Wettbewerbsfähigkeit durch G8>.
+  Owned by reconstructor; gist defined in map.argdown.
+  Inherits RFC 0001 choice 3: reconstruction der Pro-Reform-Rationale
+  (marcus:7 berichtet sie), nicht von Marcus' Kommentar; kontrafaktischer
+  Vergleich ("jünger als ohne G8") statt empirischer Behauptung.
+  Prämisse (4) macht die der Rationale inhärente Bewertung des relativen
+  Alters als Wettbewerbsnachteil explizit; sie ist Angriffsfläche von
+  <Wettbewerbsfähigkeit auch ohne G8> ("hervorragende Ausgangslage",
+  marcus:11).
+  [Keine hervorragende Ausgangslage]
+  als eigene Konstante; die deskriptive Begründung (relatives Alter) bleibt
+  in der Aussageformulierung.
+*/
+
+<Wettbewerbsfähigkeit durch G8> {implicit_premises: [2, 4, 5]}
+
+(1) [Schulzeitverkürzung durch G8]: G8 verkürzt die Schulzeit bis zum Abitur um ein Jahr.
+{
+  formula: "schulzeit-verkuerzt"
+  declarations:
+    "(declare-const schulzeit-verkuerzt Bool)": "G8 verkürzt die Schulzeit bis zum Abitur um ein Jahr"
+}
+(2) [Um ein Jahr jüngere Abschlüsse durch G8]: Die Einschulung und die übrige Schullaufbahn bleiben von G8 unberührt, sodass die verkürzte Schulzeit die Abiturient/-innen beim Schulabschluss tatsächlich um ein Jahr jünger macht.  // unexprimierte Rahmenannahme
+{
+  formula: "(=> schulzeit-verkuerzt juenger-beim-abschluss)"
+  declarations:
+    "(declare-const juenger-beim-abschluss Bool)": "Durch G8 sind die Abiturient/-innen in Deutschland beim Schulabschluss um ein Jahr jünger als ohne G8"
+}
+-- {"from": [1, 2], "scheme": "Kausale Folgerung"} --
+(3) [Jüngere Absolvent/-innen durch G8]: Durch G8 sind die Abiturient/-innen in Deutschland beim Schulabschluss um ein Jahr jünger als ohne G8.
+{
+  formula: "juenger-beim-abschluss"
+}
+(4) [Keine hervorragende Ausgangslage]: Die deutschen Abiturient/-innen sind beim Schulabschluss mit etwa 19–20 Jahren im internationalen Vergleich relativ alt — in vielen anderen Ländern (wie Österreich, Großbritannien, Japan und USA) werden die entsprechenden Schulabschlüsse bereits mit 18 Jahren erworben —, und dieses relative Alter ist ein Wettbewerbsnachteil: Die Absolvent/-innen verschaffen Deutschland keine hervorragende Ausgangslage auf dem internationalen Arbeitsmarkt.  // unexprimiert ist die Bewertung des relativen Alters als Wettbewerbsnachteil
+{
+  formula: "keine-ausgangslage"
+  declarations:
+    "(declare-const keine-ausgangslage Bool)": "Die deutschen Absolvent/-innen verschaffen Deutschland keine hervorragende Ausgangslage auf dem internationalen Arbeitsmarkt"
+}
+(5) [Wettbewerbsverbesserung durch jüngere Absolvent/-innen]: Wenn die Schulabsolvent/-innen eines Landes keine hervorragende Ausgangslage auf dem internationalen Arbeitsmarkt haben, dann verbessern jüngere Absolvent/-innen — ein früherer Erwerb der Schulabschlüsse — dessen internationale Wettbewerbsfähigkeit.  // unexprimierte Brückenprämisse
+{
+  formula: "(=> (and keine-ausgangslage juenger-beim-abschluss) wettbewerbsverbesserung)"
+  declarations:
+    "(declare-const wettbewerbsverbesserung Bool)": "G8 verbessert die internationale Wettbewerbsfähigkeit Deutschlands"
+}
+-- {"from": [3, 4, 5], "scheme": "Instanziierung eines Prinzips"} --
+(6) [Wettbewerbsverbesserung durch G8]: G8 verbessert die internationale Wettbewerbsfähigkeit Deutschlands.
+{
+  formula: "wettbewerbsverbesserung"
+}
+  +> [Ökonomischer Nutzen von G8]
+     {
+       formula: "(or entlastet fachkraefte-entgegenwirkung wettbewerbsverbesserung)"
+       declarations:
+         "(declare-const entlastet Bool)": "G8 entlastet die Sozialversicherungssysteme"
+         "(declare-const fachkraefte-entgegenwirkung Bool)": "Ein früherer Eintritt ins Erwerbsleben wirkt dem Fachkräftemangel entgegen"
+     }
+     /* Der versprochene ökonomische Nutzen stellt sich ein, wenn einer der
+        versprochenen Effekte eintritt: Systementlastung, Gegenwirkung zum
+        Fachkräftemangel, Wettbewerbsverbesserung. */

@@ -1,0 +1,61 @@
+/*
+  Logical reconstruction: <Gap Year statt 13. Schuljahr>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Rebuttal (Konzession + Erwiderung): räumt ein, dass wenige 17-Jährige ihre
+  Neigung kennen (haug:29), und beantwortet sie mit dem Gap Year.
+*/
+
+<Gap Year statt 13. Schuljahr> {implicit_premises: [8]}
+
+(1) G8-Kritiker/-innen argumentieren, Abiturient/-innen seien mit 17 Jahren zu jung, um an die Hochschulen zu gehen.
+{
+  formula: "abiturienten-zu-jung"
+  declarations:
+    "(declare-const abiturienten-zu-jung Bool)": "Abiturient/-innen sind mit 17 Jahren zu jung, um an die Hochschulen zu gehen (Kritik an G8)"
+}
+(2) Das ist richtig: Nur wenige 17-Jährige wissen, was sie später werden wollen.
+{
+  formula: "wenige-wissen-beruf"
+  declarations:
+    "(declare-const wenige-wissen-beruf Bool)": "nur wenige 17-Jaehrige wissen, was sie spaeter werden wollen"
+}
+-- {"from": [1,2], "scheme": "Koncession und Erwiderung: Einräumen des Kritikpunkts"} --
+(3) Nur wenige Abiturient/-innen wissen mit 17, was sie später werden wollen.
+{
+  formula: "(and abiturienten-zu-jung wenige-wissen-beruf)"
+}
+(4) Sie müssen auch nicht direkt nach dem Abitur an die Universität gehen.
+{
+  formula: "nicht-direkt-uni"
+  declarations:
+    "(declare-const nicht-direkt-uni Bool)": "Abiturient/-innen muessen nicht direkt nach dem Abitur an die Universitaet gehen"
+}
+(5) Sie können das Jahr nach der Schule für andere Dinge nutzen — eine Weltreise, ein Freiwilliges Soziales Jahr oder Praktika.
+{
+  formula: "jahr-anders-nutzbar"
+  declarations:
+    "(declare-const jahr-anders-nutzbar Bool)": "Abiturient/-innen koennen das Jahr nach der Schule fuer andere Dinge nutzen (Weltreise, Freiwilliges Soziales Jahr, Praktika)"
+}
+(6) So können sie herausfinden, welcher Beruf für sie infrage käme; das bringt ihnen im Zweifel mehr als ein Jahr zusätzlicher Schulunterricht.
+{
+  formula: "gap-year-bringt-mehr"
+  declarations:
+    "(declare-const gap-year-bringt-mehr Bool)": "so koennen sie herausfinden, welcher Beruf fuer sie infrage kaeme; das bringt ihnen im Zweifel mehr als ein Jahr zusaetzlichen Schulunterricht"
+}
+-- {"from": [3,4,5,6], "scheme": "Koncession und Erwiderung (Alternativvergleich)"} --
+(7) Die Bedenken gegen das geringere Alter lassen sich durch ein Gap Year ausräumen, das den Abiturient/-innen im Zweifel mehr bringt als ein 13. Schuljahr.
+{
+  formula: "(and abiturienten-zu-jung (and wenige-wissen-beruf (and nicht-direkt-uni (and jahr-anders-nutzbar gap-year-bringt-mehr))))"
+}
+(8) Wenn die Bedenken gegen das geringere Alter durch ein Gap Year ausgeräumt werden können, das mehr bringt als ein 13. Schuljahr, dann ist das geringere Alter der Abiturient/-innen kein ernstes Problem.  // unexprimierte Abwägungsregel
+{
+  formula: "(=> (and abiturienten-zu-jung (and wenige-wissen-beruf (and nicht-direkt-uni (and jahr-anders-nutzbar gap-year-bringt-mehr)))) alter-kein-ernstes-problem)"
+  declarations:
+    "(declare-const alter-kein-ernstes-problem Bool)": "das geringere Alter der Abiturient/-innen ist kein ernstes Problem"
+}
+-- {"from": [7,8], "scheme": "Entkräftung durch Alternative"} --
+(9) [Geringeres Alter kein ernstes Problem]: Das geringere Alter der Abiturient/-innen ist kein ernstes Problem.
+{
+  formula: "alter-kein-ernstes-problem"
+}
+  +> [Pro-G8 These]

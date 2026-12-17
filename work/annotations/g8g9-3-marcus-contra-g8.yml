@@ -1,0 +1,85 @@
+---
+source: corpus/g8g9-3-marcus-contra-g8.md
+---
+- kind: section
+  id: S-marcus-thesis
+  title: Contra-G8 These
+  summary: "Title and source note, followed by the thesis statement: the myth that school-leavers enter working life faster through G8 has been refuted — and that is not the reform's only downside."
+  regex: '^# G8 hat klare Nachteile'
+- kind: section
+  id: S-oekonomische-motivation
+  title: Ökonomische Motivation der Reform
+  summary: "Exposition of the target arguments: G8 shortened gymnasium schooling to twelve years with increased weekly instruction, and was introduced for economic rather than pedagogical reasons — (i) international competitiveness, since German school-leavers are relatively old in international comparison, and (ii) earlier labour-market entry to relieve the social security systems and counter the skilled-labour shortage. Note: the claim [Ökonomischer Nutzen von G8] is IMPLICIT and ATTRIBUTED — it asserts the benefit itself, as the reform proponents' promised benefit is presented by Marcus in this motive sentence (marcus:7), not as Marcus's own assertion."
+  regex: '^Bei der sogenannten G8-Reform'
+  children:
+    - kind: claim
+      id: C-oekonomischer-nutzen
+      regex: 'Die G8-Reform wurde vor allem aus ökonomischen Erwägungen eingeführt und nicht aus pädagogischen Gründen\.'
+      labels: [Ökonomischer Nutzen von G8]
+    - kind: argument
+      id: A-wettbewerbsfaehigkeit-durch-g8
+      regex: 'Zum einen sollte G8 die internationale Wettbewerbsfähigkeit.*?etwa 19-20 Jahre liegt\.'
+      supports: [C-oekonomischer-nutzen]
+      labels: [Wettbewerbsfähigkeit durch G8]
+    - kind: argument
+      id: A-entlastung-sozialsysteme
+      regex: 'Zum anderen sollte G8 einen früheren Arbeitsmarkteintritt.*?Fachkräftemangel entgegenwirken\.'
+      supports: [C-oekonomischer-nutzen]
+      labels: [Entlastung der Sozialsysteme durch G8]
+- kind: section
+  id: S-widerlegung-wettbewerb
+  title: "Widerlegung: Wettbewerbsfähigkeit"
+  summary: "Refutation of the competitiveness argument: German school-leavers have an excellent position on the labour market with or without G8, and other policy measures — the suspension of conscription and the introduction of Bachelor programmes — have already produced markedly younger graduates."
+  regex: '^## Realitätscheck'
+  children:
+    - kind: argument
+      id: A-wettbewerbsfaehigkeit-ohne-g8
+      regex: 'Das Argument der internationalen Wettbewerbsfähigkeit.*?jüngeren Studienabsolvent/-innen geführt\.'
+      attacks: [A-wettbewerbsfaehigkeit-durch-g8]
+      labels: [Wettbewerbsfähigkeit auch ohne G8]
+- kind: section
+  id: S-eingespartes-jahr
+  title: Eingespartes Jahr verpufft
+  summary: "Empirical undercutting of the labour-market-entry argument: the supposedly 'saved' year largely evaporates — class repetitions have risen by about three percentage points, and G8 graduates more often lose time between Abitur and the start of their studies and progress more slowly in their studies."
+  regex: '^In Bezug auf das Argument'
+  children:
+    - kind: argument
+      id: A-eingespartes-jahr-verpufft
+      regex: 'In Bezug auf das Argument eines früheren Arbeitsmarkteintritts.*?etwas langsamer unterwegs sind\.'
+      attacks: [C-oekonomischer-nutzen, A-entlastung-sozialsysteme]
+      labels: [Eingespartes Jahr verpufft]
+- kind: section
+  id: S-nachteile-ueberwiegen
+  title: Nachteile überwiegen
+  summary: "Summary verdict from the empirical findings: the desired age advantage dissolves and G8 even shows adverse effects — some pupils forgo studying, the Abitur grade average has slightly worsened, pupils have less leisure and feel more stressed, and parents, teachers and pupils are largely dissatisfied; overall G8 has pronounced disadvantages and only minor advantages."
+  regex: '^## G8: Kürzungen am falschen Ende'
+  children:
+    - kind: argument
+      id: A-nachteile-ueberwiegen
+      regex: 'Der erwünschte Altersvorsprung schmilzt somit dahin.*?nur geringe Vorteile\.'
+      supports: [C-contra-g8-these]
+      labels: [Nachteile überwiegen]
+      children:
+        - kind: claim
+          id: C-erhebliche-belastung
+          regex: 'Aufgrund der zusätzlichen Wochenstunden haben die betroffenen Schüler/-innen weniger Freizeit und fühlen sich gestresster\.'
+          labels: [Erhebliche Belastung der G8-Schüler/-innen durch G8]
+        - kind: claim
+          id: C-contra-g8-these
+          regex: 'Insgesamt deuten unsere empirischen Befunde.*?nur geringe Vorteile\.'
+          labels: [Contra-G8 These]
+- kind: section
+  id: S-alternative-politik
+  title: Alternative Politikmaßnahmen
+  summary: "Concluding move: if the social security systems need relief, better policy measures exist, such as more targeted migration policy and stronger limits on unnecessary early retirement; it is unclear why education policy in particular must fix failures of other policy fields."
+  regex: '^Das wirft die Frage auf'
+  children:
+    - kind: argument
+      id: A-geringe-vorteile
+      regex: 'Das wirft die Frage auf, ob nicht andere Politikmaßnahmen.*?Frühverrentungen\.'
+      labels: [Geringe Vorteile von G8]
+    - kind: argument
+      id: A-systementlastung-nicht-erforderlich
+      regex: 'Es ist nicht klar, warum unbedingt die Bildungspolitik.*?Politikfeldern beheben muss\.'
+      attacks: [A-entlastung-sozialsysteme]
+      labels: [Systementlastung nicht über früheren Eintritt erforderlich]

@@ -1,0 +1,54 @@
+/*
+  Logical reconstruction: <Zweite Chance für schwächere Schüler/-innen>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Rebuttal (Konzession + Erwiderung): räumt das Entgegenkommen von G9 ein (haug:27).
+*/
+
+<Zweite Chance für schwächere Schüler/-innen> {implicit_premises: [7]}
+
+(1) G9 ist natürlich ein Entgegenkommen an Schüler/-innen, die Lernschwierigkeiten haben.
+{
+  formula: "benachteiligte-lernschwierige"
+  declarations:
+    "(declare-const benachteiligte-lernschwierige Bool)": "es gibt durch G8 benachteiligte Schueler/-innen mit Lernschwierigkeiten (denen G9 entgegenkaeme)"
+}
+(2) Kritiker/-innen argumentieren, vor allem Jungen seien durch G8 benachteiligt.
+{
+  formula: "benachteiligte-jungen"
+  declarations:
+    "(declare-const benachteiligte-jungen Bool)": "vor allem Jungen sind durch G8 benachteiligt (so die Kritik, von Haug eingeräumt)"
+}
+-- {"from": [1,2], "scheme": "Koncession und Erwiderung: Einräumen des Kritikpunkts"} --
+(3) Auch unter G8 gibt es benachteiligte Schüler/-innen: solche mit Lernschwierigkeiten und vor allem Jungen.
+{
+  formula: "(and benachteiligte-lernschwierige benachteiligte-jungen)"
+}
+(4) Diese Schüler/-innen können ihr Abitur nach wie vor in neun Jahren ablegen — zum Beispiel auf Berufs- oder Stadtteilschulen.
+{
+  formula: "ausweg-abitur-neun-jahre"
+  declarations:
+    "(declare-const ausweg-abitur-neun-jahre Bool)": "diese Schueler/-innen koennen ihr Abitur nach wie vor in neun Jahren ablegen, z.B. auf Berufs- oder Stadtteilschulen"
+}
+(5) Oder sie können eine Klassenstufe wiederholen.
+{
+  formula: "ausweg-klassenwiederholung"
+  declarations:
+    "(declare-const ausweg-klassenwiederholung Bool)": "diese Schueler/-innen koennen eine Klassenstufe wiederholen"
+}
+-- {"from": [3,4,5], "scheme": "Aufzählung zumutbarer Auswege"} --
+(6) Gerade diese benachteiligten Schüler/-innen haben einen zumutbaren Ausweg: das Abitur nach neun Jahren an anderen Schulen oder eine Klassenwiederholung.
+{
+  formula: "(and (and benachteiligte-lernschwierige benachteiligte-jungen) (and ausweg-abitur-neun-jahre ausweg-klassenwiederholung))"
+}
+(7) Wenn benachteiligte Schüler/-innen einen zumutbaren Ausweg haben, dann benachteiligt G8 sie nicht unzumutbar — die Regelung ist eine zweite Chance, kein Drama.  // unexprimierte Zumutbarkeits-Abwägungsregel
+{
+  formula: "(=> (and (and benachteiligte-lernschwierige benachteiligte-jungen) (and ausweg-abitur-neun-jahre ausweg-klassenwiederholung)) g8-nicht-unzumutbar)"
+  declarations:
+    "(declare-const g8-nicht-unzumutbar Bool)": "G8 benachteiligt die Schueler/-innen nicht unzumutbar; die Regelung ist eine zweite Chance, kein Drama"
+}
+-- {"from": [6,7], "scheme": "Koncession und Erwiderung (Zumutbarkeits-Abwägung)"} --
+(8) [Keine unzumutbare Benachteiligung]: G8 benachteiligt schwächere Schüler/-innen nicht unzumutbar — die Regelung ist eine zweite Chance, kein Drama.
+{
+  formula: "g8-nicht-unzumutbar"
+}
+  +> [Pro-G8 These]

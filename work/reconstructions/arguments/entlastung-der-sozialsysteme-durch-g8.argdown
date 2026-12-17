@@ -1,0 +1,54 @@
+/*
+  Logical reconstruction: <Entlastung der Sozialsysteme durch G8>.
+  Owned by reconstructor; gist defined in map.argdown.
+  Inherits RFC 0001 choice 3: reconstruction der Pro-Reform-Rationale
+  (marcus:7 berichtet sie), nicht von Marcus' Kommentar.
+  Brückenprämisse (5) macht den Zusammenfassungsschluss explizit.
+*/
+
+<Entlastung der Sozialsysteme durch G8> {implicit_premises: [2, 5]}
+
+(1) G8 verkürzt die Schulzeit bis zum Abitur um ein Jahr.
+{
+  formula: "schulzeit-verkuerzt"
+  declarations:
+    "(declare-const schulzeit-verkuerzt Bool)": "G8 verkürzt die Schulzeit bis zum Abitur um ein Jahr"
+}
+(2) [Ein Jahr früherer Erwerbseintritt]: Bei sonst gleichem Verlauf treten G8-Schüler/-innen ein Jahr früher ins Erwerbsleben ein.  // unexprimierte Brücke, flach gestellt: angegriffene Aussage ist Prämisse
+{
+  formula: "ein-jahr-frueher"
+  declarations:
+    "(declare-const ein-jahr-frueher Bool)": "G8-Schüler/-innen treten (bei sonst gleichem Verlauf) ein Jahr früher ins Erwerbsleben ein"
+}
+(3) [Systementlastung über früheren Eintritt erforderlich]: Die Sozialversicherungssysteme müssen über einen früheren Eintritt ins Erwerbsleben entlastet werden.
+{
+  formula: "entlastung-erforderlich"
+  declarations:
+    "(declare-const entlastung-erforderlich Bool)": "Die Sozialversicherungssysteme müssen über einen früheren Eintritt ins Erwerbsleben entlastet werden"
+}
+(4) Ein früherer Eintritt ins Erwerbsleben wirkt dem Fachkräftemangel entgegen.
+{
+  formula: "fachkraefte-entgegenwirkung"
+  declarations:
+    "(declare-const fachkraefte-entgegenwirkung Bool)": "Ein früherer Eintritt ins Erwerbsleben wirkt dem Fachkräftemangel entgegen"
+}
+(5) Wenn G8 die Schulzeit um ein Jahr verkürzt, die G8-Schüler/-innen dadurch ein Jahr früher ins Erwerbsleben eintreten, die Sozialversicherungssysteme über einen früheren Eintritt entlastet werden müssen und ein früherer Eintritt dem Fachkräftemangel entgegenwirkt, dann entlastet G8 die Sozialversicherungssysteme und wirkt dem Fachkräftemangel entgegen.  // unexprimierte Brückenprämisse
+{
+  formula: "(=> (and schulzeit-verkuerzt ein-jahr-frueher entlastung-erforderlich fachkraefte-entgegenwirkung) (and entlastet fachkraefte-entgegenwirkung))"
+  declarations:
+    "(declare-const entlastet Bool)": "G8 entlastet die Sozialversicherungssysteme"
+}
+-- {"from": [1, 2, 3, 4, 5], "scheme": "Instanziierung eines Prinzips"} --
+(6) [G8 entlastet die Sozialversicherungssysteme]: G8 entlastet die Sozialversicherungssysteme und wirkt dem Fachkräftemangel entgegen.
+{
+  formula: "(and entlastet fachkraefte-entgegenwirkung)"
+}
+  +> [Ökonomischer Nutzen von G8]
+     {
+       formula: "(or entlastet fachkraefte-entgegenwirkung wettbewerbsverbesserung)"
+       declarations:
+         "(declare-const wettbewerbsverbesserung Bool)": "G8 verbessert die internationale Wettbewerbsfähigkeit Deutschlands"
+     }
+     /* Der versprochene ökonomische Nutzen stellt sich ein, wenn einer der
+        versprochenen Effekte eintritt: Systementlastung, Gegenwirkung zum
+        Fachkräftemangel, Wettbewerbsverbesserung. */

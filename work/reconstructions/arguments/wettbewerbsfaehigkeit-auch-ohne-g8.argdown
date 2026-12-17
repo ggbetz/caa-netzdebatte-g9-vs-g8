@@ -1,0 +1,66 @@
+/*
+  Logical reconstruction: <Wettbewerbsfähigkeit auch ohne G8>.
+  Owned by reconstructor; gist defined in map.argdown.
+  Die Schlüsse tragen Marcus' Befund ("hervorragende Ausgangslage",
+  marcus:11) mit: [Hervorragende Ausgangslage auch ohne G8] (Prämisse 1)
+  bestreitet als Einzelproposition die Prämisse (4) von
+  <Wettbewerbsfähigkeit durch G8>; die Schlussfolgerung (4) bestreitet
+  deren Konklusion [Wettbewerbsverbesserung durch G8] und trägt so die
+  Angriffskante wahrheitsfunktional.
+*/
+
+<Wettbewerbsfähigkeit auch ohne G8> {implicit_premises: [3]}
+
+(1) [Hervorragende Ausgangslage auch ohne G8]: Abiturient/-innen in Deutschland haben mit oder ohne G8 eine hervorragende Ausgangslage auf dem Arbeitsmarkt.
+{
+  formula: "ausgangslage-ohne-g8"
+  declarations:
+    "(declare-const ausgangslage-ohne-g8 Bool)": "Die deutschen Abiturient/-innen haben auch ohne G8 eine hervorragende Ausgangslage auf dem Arbeitsmarkt"
+}
+(2) Andere Politikmaßnahmen wie die Aussetzung der Wehrpflicht und die Einführung von Bachelorstudiengängen haben bereits zu deutlich jüngeren Studienabsolvent/-innen geführt, sodass deutsche Studienabsolvent/-innen auch ohne G8 nicht mehr übermäßig alt sind.
+{
+  formula: "andere-reformen-juenger"
+  declarations:
+    "(declare-const andere-reformen-juenger Bool)": "Andere Reformen (Wehrpflichtaussetzung, Bachelorstudiengänge) haben die deutschen Studienabsolvent/-innen bereits deutlich jünger gemacht"
+}
+(3) Wenn die Schulabsolvent/-innen eine hervorragende Ausgangslage auf dem Arbeitsmarkt haben und durch andere Reformen bereits deutlich jünger geworden sind, dann verbessert G8 die internationale Wettbewerbsfähigkeit Deutschlands nicht zusätzlich.  // unexprimierte Brückenprämisse
+{
+  formula: "(=> (and ausgangslage-ohne-g8 andere-reformen-juenger) (not wettbewerbsverbesserung))"
+  declarations:
+    "(declare-const wettbewerbsverbesserung Bool)": "G8 verbessert die internationale Wettbewerbsfähigkeit Deutschlands"
+}
+-- {"from": [1, 2, 3], "scheme": "Instanziierung eines Prinzips"} --
+(4) [Keine zusätzliche Wettbewerbsverbesserung durch G8]: G8 verbessert die internationale Wettbewerbsfähigkeit Deutschlands nicht zusätzlich.
+{
+  formula: "(not wettbewerbsverbesserung)"
+}
+  -> <Wettbewerbsfähigkeit durch G8>
+
+/*
+  Declared logical relation grounding the map edge (map.argdown:203):
+  die Aussage [Hervorragende Ausgangslage auch ohne G8] behauptet die
+  hervorragende Ausgangslage, die Prämisse (4) des Ziels bestreitet sie —
+  exact contradictories. Formal: (4) des Ziels enthält
+  ausgangslage-ohne-g8; [Keine hervorragende Ausgangslage] ist hier seine
+  Negation.
+*/
+[Hervorragende Ausgangslage auch ohne G8]
+  -> [Keine hervorragende Ausgangslage]
+     {formula: "(not ausgangslage-ohne-g8)"}
+
+/*
+  Prämissenangriff: Die Konklusion (4) bestreitet die Prämisse (5) des
+  Ziels — [Wettbewerbsverbesserung durch jüngere Absolvent/-innen]. Unter
+  der Antezedenz, die das Ziel selbst feststellt ((3) jüngere Abschlüsse,
+  (4) keine hervorragende Ausgangslage), besagt das Prinzip, dass jüngere
+  Absolvent/-innen die internationale Wettbewerbsfähigkeit verbessern —
+  formal: es liefert wettbewerbsverbesserung. Genau das bestreitet
+  [Keine zusätzliche Wettbewerbsverbesserung durch G8]
+  (¬wettbewerbsverbesserung); die beiden Konstanten sind Negationen
+  voneinander, die Prämisse kann unter der vom Ziel selbst behaupteten
+  Antezedenz nicht zugleich mit (4) wahr sein. Prämissen (1) und (2) des
+  Ziels (Schulzeit, Alter beim Abschluss) werden davon nicht berührt.
+*/
+[Keine zusätzliche Wettbewerbsverbesserung durch G8]
+  -> [Wettbewerbsverbesserung durch jüngere Absolvent/-innen]
+     {formula: "wettbewerbsverbesserung"}

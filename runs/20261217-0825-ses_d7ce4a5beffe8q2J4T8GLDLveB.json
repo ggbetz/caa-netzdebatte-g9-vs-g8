@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "ses_d7ce4a5beffe8q2J4T8GLDLveB",
+  "adapter": {
+    "name": "opencode-v2",
+    "runtime": "opencode 2.2.7"
+  },
+  "template": {
+    "version": "0.3.1",
+    "commit": "430b5bf",
+    "dirty": false
+  },
+  "client": "tui",
+  "label": null,
+  "started": "2026-12-17T08:25:37Z",
+  "ended": "2026-12-17T08:29:05Z",
+  "human_turns": 1,
+  "sessions": [
+    {
+      "id": "ses_d7ce4a5beffe8q2J4T8GLDLveB",
+      "parent": null,
+      "role": "onboarding",
+      "title": "CAA project configuration",
+      "outcome": "succeeded",
+      "started": "2026-12-17T08:25:37Z",
+      "ended": "2026-12-17T08:29:05Z",
+      "models": {
+        "huggingface-router/glm-flash-low": {
+          "messages": 17,
+          "tokens": {
+            "input": 30644,
+            "output": 5152,
+            "reasoning": 1333,
+            "cache_read": 262592,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 26,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_d7ce495d4ffeXEBvF1BddIduac",
+      "parent": "ses_d7ce4a5beffe8q2J4T8GLDLveB",
+      "role": "research-assistant",
+      "title": "Corpus survey for onboarding",
+      "outcome": "succeeded",
+      "started": "2026-12-17T08:25:41Z",
+      "ended": "2026-12-17T08:25:52Z",
+      "models": {
+        "huggingface-router/glm-flash-low": {
+          "messages": 6,
+          "tokens": {
+            "input": 15544,
+            "output": 1812,
+            "reasoning": 6,
+            "cache_read": 62144,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 12,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    }
+  ]
+}

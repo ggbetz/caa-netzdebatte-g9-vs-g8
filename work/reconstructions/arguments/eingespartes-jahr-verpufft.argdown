@@ -1,0 +1,58 @@
+/*
+  Logical reconstruction: <Eingespartes Jahr verpufft>.
+  Owned by reconstructor; gist defined in map.argdown.
+  Inherits RFC 0001 choice 4: attacks both <Entlastung der Sozialsysteme
+  durch G8> und [Ökonomischer Nutzen von G8].
+  Der Schluss (4) formalisiert die drei Befunde als konjunktiver Verlustbefund;
+  [Kein nennenswert früherer Erwerbseintritt] als Negation von
+  [Ein Jahr früherer Erwerbseintritt]. Corpus fidelity (marcus:13): der
+  Verlustbefund gilt "bei einigen", nicht "bei vielen" Schüler/-innen.
+*/
+
+<Eingespartes Jahr verpufft> {implicit_premises: [5]}
+
+(1) Durch G8 hat sich die Anzahl der Klassenwiederholungen um etwa drei Prozentpunkte erhöht.
+{
+  formula: "wiederholungen-erhoeht"
+  declarations:
+    "(declare-const wiederholungen-erhoeht Bool)": "Durch G8 hat sich die Anzahl der Klassenwiederholungen um etwa drei Prozentpunkte erhöht"
+}
+(2) G8-Abiturient/-innen verlieren zwischen Abitur und Studienbeginn häufiger Zeit, da viele sich erst später an einer Hochschule einschreiben.
+{
+  formula: "zeitverlust-nach-abitur"
+  declarations:
+    "(declare-const zeitverlust-nach-abitur Bool)": "G8-Abiturient/-innen verlieren zwischen Abitur und Studienbeginn häufiger Zeit"
+}
+(3) G8-Studierende sind teilweise auch im Studium etwas langsamer unterwegs.
+{
+  formula: "langsamer-im-studium"
+  declarations:
+    "(declare-const langsamer-im-studium Bool)": "G8-Studierende sind teilweise auch im Studium etwas langsamer unterwegs"
+}
+-- {"from": [1, 2, 3], "scheme": "Aufzählung empirischer Befunde"} --
+(4) Von dem durch G8 vermeintlich "eingesparten" Jahr bleibt bei einigen Schüler/-innen nicht mehr viel übrig.
+{
+  formula: "(and wiederholungen-erhoeht zeitverlust-nach-abitur langsamer-im-studium)"
+}
+(5) Wenn von dem durch G8 eingesparten Jahr bei einigen Schüler/-innen nicht mehr viel übrig bleibt, dann treten G8-Abiturient/-innen nicht nennenswert früher ins Erwerbsleben ein.  // unexprimierte Brückenprämisse
+{
+  formula: "(=> (and wiederholungen-erhoeht zeitverlust-nach-abitur langsamer-im-studium) (not ein-jahr-frueher))"
+  declarations:
+    "(declare-const ein-jahr-frueher Bool)": "G8-Schüler/-innen treten (bei sonst gleichem Verlauf) ein Jahr früher ins Erwerbsleben ein"
+}
+-- {"from": [4, 5], "scheme": "Instanziierung eines Prinzips"} --
+(6) [Kein nennenswert früherer Erwerbseintritt]: G8-Abiturient/-innen treten durch G8 nicht nennenswert früher ins Erwerbsleben ein.
+{
+  formula: "(not ein-jahr-frueher)"
+}
+  -> [Ein Jahr früherer Erwerbseintritt]
+     {formula: "ein-jahr-frueher"}
+  -> [Ökonomischer Nutzen von G8]
+     {
+       formula: "(and oeko-nutzen ein-jahr-frueher)"
+       declarations:
+         "(declare-const oeko-nutzen Bool)": "G8 erbringt den versprochenen ökonomischen Nutzen"
+     }
+     /* In dieser Debatte verspricht die Pro-Seite den ökonomischen Nutzen
+        über den früheren Erwerbseintritt; die Aussage trägt beide Anteile. */
+  -> <Entlastung der Sozialsysteme durch G8>

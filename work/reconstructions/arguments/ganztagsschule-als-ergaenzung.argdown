@@ -1,0 +1,54 @@
+/*
+  Logical reconstruction: <Ganztagsschule als Ergänzung>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Backs the "muss verbessert werden — … Integration in das Konzept der Ganztagsschule" half of [Pro-G8 These].
+*/
+
+<Ganztagsschule als Ergänzung> {implicit_premises: [5,7]}
+
+(1) Das Konzept der Ganztagsschulen lässt sich gut mit G8 kombinieren: Schüler/-innen könnten nachmittags unterrichtet und bei den Hausaufgaben betreut werden.
+{
+  formula: "gts-unterricht-betreuung"
+  declarations:
+    "(declare-const gts-unterricht-betreuung Bool)": "Ganztagsschulen liessen sich gut mit G8 kombinieren: nachmittaeglicher Unterricht und Hausaufgabenbetreuung"
+}
+(2) Gymnasien könnten mit Musik- oder Sportvereinen kooperieren, um den Schüler/-innen Freizeitangebote zu ermöglichen.
+{
+  formula: "gts-freizeitangebote"
+  declarations:
+    "(declare-const gts-freizeitangebote Bool)": "Gymnasien koennten mit Musik- oder Sportvereinen kooperieren, um den Schueler/-innen Freizeitangebote zu ermoeglichen"
+}
+(3) Für Eltern, die ihre Teilzeitstellen aufstocken möchten, wären Ganztagsschulen eine große Hilfe.
+{
+  formula: "gts-eltern-entlastung"
+  declarations:
+    "(declare-const gts-eltern-entlastung Bool)": "Ganztagsschulen waeren fuer Eltern, die ihre Teilzeitstellen aufstocken moechten, eine grosse Hilfe (Entlastung der Eltern)"
+}
+-- {"from": [1,2,3], "scheme": "Aufzählung der Kombinationsvorteile"} --
+(4) Das Konzept der Ganztagsschule verbindet mit G8 Unterstützung bei den Hausaufgaben, Freizeitangebote für die Schüler/-innen und eine Entlastung der Eltern.
+{
+  formula: "(and gts-unterricht-betreuung (and gts-freizeitangebote gts-eltern-entlastung))"
+}
+(5) Wenn ein Konzept diese Vorteile mit G8 verbindet – Unterstützung, Freizeitangebote, Entlastung der Eltern –, dann verbessert seine Integration in G8 die Umsetzung des G8-Modells.  // unexprimiertes Mittel-Zweck-Prinzip
+{
+  formula: "(=> (and gts-unterricht-betreuung (and gts-freizeitangebote gts-eltern-entlastung)) g8-durch-integration-verbesserbar)"
+  declarations:
+    "(declare-const g8-durch-integration-verbesserbar Bool)": "G8 liess sich verbessern, indem man es in das Konzept der Ganztagsschule integriert"
+}
+-- {"from": [4,5], "scheme": "Mittel-Zweck-Schluss"} --
+(6) G8 lässt sich verbessern, indem man es in das Konzept der Ganztagsschule integriert.
+{
+  formula: "g8-durch-integration-verbesserbar"
+}
+(7) Wenn sich eine Reform durch die Integration in ein tragfähiges Schulkonzept wie die Ganztagsschule verbessern lässt, dann muss sie verbessert statt rückabgewickelt werden.  // unexprimierte Brücke vom Können der Verbesserung zum Sollen der Verbesserung
+{
+  formula: "(=> g8-durch-integration-verbesserbar verbessert-statt-rueckabgewickelt)"
+  declarations:
+    "(declare-const verbessert-statt-rueckabgewickelt Bool)": "G8 muss verbessert statt rueckabgewickelt werden"
+}
+-- {"from": [6,7], "scheme": "Schluss auf die konstruktive Alternative"} --
+(8) [G8 verbessern statt rückabwickeln]: G8 muss verbessert statt rückabgewickelt werden – durch seine Integration in das Konzept der Ganztagsschule.
+{
+  formula: "verbessert-statt-rueckabgewickelt"
+}
+  +> [Pro-G8 These]

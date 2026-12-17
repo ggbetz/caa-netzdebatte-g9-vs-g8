@@ -1,0 +1,28 @@
+/*
+  Logical reconstruction: <Gleiche Studierfähigkeit>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Prämisse (2) trägt als Brückenregel die Hedge-Absorption von "zumindest
+  fachlich" zur Gesamtaussage — interpretive Wahl (systematisch statt
+  exegetisch), vgl. RFC 0002.
+*/
+
+<Gleiche Studierfähigkeit> {implicit_premises: [2]}
+
+(1) Eine Erhebung des Kieler Leibniz-Instituts für Pädagogik der Naturwissenschaften und Mathematik im Auftrag der Mercator-Stiftung findet keinen großen Unterschied — zumindest fachlich — zwischen Schüler/-innen, die nach acht Jahren, und Schüler/-innen, die nach neun Jahren Abitur machen.
+{
+  formula: "(not grosser_fachlicher_unterschied)"
+  declarations:
+    "(declare-const grosser_fachlicher_unterschied Bool)": "zwischen G8- und G9-Schüler/-innen besteht ein großer (fachlicher) Unterschied bei der Vorbereitung auf das Studium"
+}
+(2) Für die Studierfähigkeit ist die fachliche Vorbereitung das Entscheidende.  // unexprimierte Brückenregel: trägt die Hedge-Absorption von "zumindest fachlich" zur Gesamtaussage — interpretive Wahl, vgl. RFC 0002
+{
+  formula: "(=> (not grosser_fachlicher_unterschied) nicht_schlechter_vorbereitet)"
+  declarations:
+    "(declare-const nicht_schlechter_vorbereitet Bool)": "G8-Schüler/-innen sind für das Studium nicht schlechter vorbereitet als G9-Schüler/-innen"
+}
+-- {"from": [1,2], "scheme": "Empirischer Schluss aus einer Vergleichsstudie"} --
+(3) [Vorbereitung nicht schlechter]: G8-Schüler/-innen sind für das Studium nicht schlechter vorbereitet als G9-Schüler/-innen.
+{
+  formula: "nicht_schlechter_vorbereitet"
+}
+  +> [Pro-G8 These]

@@ -1,0 +1,110 @@
+---
+source: corpus/g8g9-2-haug-pro-g8.md
+---
+- kind: section
+  id: S-haug-thesis
+  title: Pro-G8 These
+  summary: "Title and source note, followed by the thesis statement: instead of reforming the reform, the federal states should improve the hastily introduced G8 curriculum and integrate it into the concept of all-day schooling (Ganztagsschule)."
+  regex: '^# Wir dürfen G8 nicht aufgeben'
+  children:
+    - kind: claim
+      id: C-pro-g8-these
+      regex: 'Anstatt die Reform zu reformieren.*?Ganztagsschule integrieren\.'
+      labels: [Pro-G8 These]
+- kind: section
+  id: S-reform-und-kritik
+  title: Die Reform und ihre Kritik
+  summary: "Exposition: the origin of G8 as an economic idea (younger entry into the labour market), then the parents' stress criticism — 'Turbo-Abitur', 'Bulimie-Lernen', surveys, petitions — and politically motivated returns to G9 in several federal states. Sets up the target of the whole text."
+  regex: '^Die Idee klang gut'
+- kind: section
+  id: S-g8-ostdeutschland
+  title: G8 funktioniert (Ostdeutschland)
+  summary: "Empirical support: pupils in the new federal states have always taken their Abitur after eight years and are not worse — the IQB Ländervergleich shows pupils from Thüringen and Sachsen performing no worse than others."
+  regex: '^Ein großer Fehler!'
+  children:
+    - kind: argument
+      id: A-g8-funktioniert-osten
+      regex: 'Gymnasiast/-innen in den neuen Bundesländern.*?anderen Bundesländern\.'
+      supports: [C-pro-g8-these]
+      labels: [G8 funktioniert im Osten]
+- kind: section
+  id: S-stress-bewaeltigbar
+  title: Stress ist bewältigbar
+  summary: "Concession and rebuttal of the stress objection: afternoon lessons in grades 11 and 12 are strenuous and days are full, but pupils still have time for hobbies or part-time jobs; the pressure even teaches time management, a lesson that pays off at university."
+  regex: '^Natürlich haben G8'
+  children:
+    - kind: argument
+      id: A-stress-bewaeltigbar
+      regex: 'Natürlich haben G8-Schüler/-innen.*?viel mehr Stoff lernen\.'
+      supports: [C-pro-g8-these]
+      labels: [Stress ist bewältigbar]
+      children:
+        - kind: claim
+          id: C-erhebliche-belastung
+          regex: 'Natürlich haben G8-Schüler/-innen in der elften und zwölften Klasse Nachmittagsunterricht und natürlich ist das anstrengend\.'
+          labels: [Erhebliche Belastung der G8-Schüler/-innen durch G8]
+- kind: section
+  id: S-gleiche-studierfaehigkeit
+  title: Gleiche Studierfähigkeit
+  summary: "Empirical support: G8 pupils are not worse prepared for study than G9 pupils — a survey by the Kiel Leibniz Institute for the Mercator Foundation finds no great difference, at least in subject-matter terms."
+  regex: '^Zudem sind G8'
+  children:
+    - kind: argument
+      id: A-gleiche-studierfaehigkeit
+      regex: 'Zudem sind G8-Schüler/-innen.*?Zumindest fachlich nicht\.'
+      supports: [C-pro-g8-these]
+      labels: [Gleiche Studierfähigkeit]
+- kind: section
+  id: S-rueckkehr-schadet
+  title: Rückkehr zu G9 schadet
+  summary: "Three-part objection against a return to G9: (a) the patchwork landscape of full returns, opt-outs and special models makes school-leaving certificates less comparable and school changes harder; (b) the return burdens teachers and school leaders with new curricula and textbooks and one more year of pupils amid an acute teacher shortage and rising Abiturient numbers; (c) the time and money would be more effectively spent optimising G8 curricula, teacher training and digitalisation."
+  regex: '^Die vollständige Rückkehr zu G9'
+  children:
+    - kind: argument
+      id: A-flickenteppich-abschluesse
+      regex: 'Die vollständige Rückkehr zu G9.*?wieder schwieriger\.'
+      supports: [C-pro-g8-these]
+      labels: [Flickenteppich der Abschlüsse]
+    - kind: argument
+      id: A-lehrermangel-verschaerft
+      regex: 'Doch vor allem für Lehrer/-innen.*?wer soll sie unterrichten\?'
+      supports: [C-pro-g8-these]
+      labels: [Lehrermangel verschärft]
+    - kind: argument
+      id: A-ressourcen-rueckkehr
+      regex: 'Zeit und Geld, das für die Rückkehr.*?wenn sie nicht überfordert sind\.'
+      supports: [C-pro-g8-these]
+      labels: [Ressourcen-Argument]
+- kind: section
+  id: S-ganztagsschule
+  title: Ganztagsschule als Ergänzung
+  summary: "Constructive alternative: the all-day schooling concept combines well with G8 — afternoon lessons, homework support, cooperation with music or sports clubs, and relief for parents who want to increase their part-time hours."
+  regex: '^Auch das Konzept der Ganztagsschulen'
+  children:
+    - kind: argument
+      id: A-ganztagsschule-ergaenzung
+      regex: 'Auch das Konzept der Ganztagsschulen.*?große Hilfe\.'
+      supports: [C-pro-g8-these]
+      labels: [Ganztagsschule als Ergänzung]
+- kind: section
+  id: S-erwiderung-schwaechere
+  title: "Erwiderung: schwächere Schüler/-innen"
+  summary: "Rebuttal of the disadvantage objection: G9 is a concession to pupils with learning difficulties, and critics argue especially boys are disadvantaged by G8 — but these pupils can still take their Abitur after nine years at other schools or repeat a grade, which is a second chance rather than a drama."
+  regex: '^G9 ist natürlich ein Entgegenkommen'
+  children:
+    - kind: argument
+      id: A-zweite-chance-schwaechere
+      regex: 'G9 ist natürlich ein Entgegenkommen.*?zweite Chance gibt'
+      supports: [C-pro-g8-these]
+      labels: [Zweite Chance für schwächere Schüler/-innen]
+- kind: section
+  id: S-erwiderung-zu-jung
+  title: "Erwiderung: zu jung an der Hochschule"
+  summary: "Rebuttal of the too-young objection: conceded that few 17-year-olds know what they want to become — but a gap year (world travel, voluntary social year, internships) helps them find out and is more useful than an additional 13th school year. The footnote list of the source follows within this section."
+  regex: '^G8-Kritiker/-innen argumentieren'
+  children:
+    - kind: argument
+      id: A-gap-year-statt-13
+      regex: 'G8-Kritiker/-innen argumentieren, Abiturient/-innen.*?zusätzlicher Schulunterricht\.'
+      supports: [C-pro-g8-these]
+      labels: [Gap Year statt 13. Schuljahr]

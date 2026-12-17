@@ -1,0 +1,65 @@
+/*
+  Logical reconstruction: <Stress ist bewältigbar>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  [Erhebliche Belastung der G8-Schüler/-innen durch G8] ist geteilte Prämisse
+  beider Lager (marcus:17 behauptet, haug:13 räumt ein; s. auch
+  nachteile-ueberwiegen.argdown). Die Zwischenschlüsse (4) und (9) sind als
+  substantive Konstanten ("zurecht kommen", "bewältigbar") formalisiert, nicht
+  als Konjunktion der eigenen Prämissen — die Brücken (3) und (8) machen
+  explizit, wie die Prämissen sie tragen.
+*/
+
+<Stress ist bewältigbar> {implicit_premises: [3, 8]}
+
+(1) [Erhebliche Belastung der G8-Schüler/-innen durch G8]: Die G8-Schüler/-innen sind durch G8 erheblich belastet — der Nachmittagsunterricht in der elften und zwölften Klasse ist anstrengend.  // implizite, den G8-Kritiker/-innen zugeschriebene These (marcus:17), von Haug ausdrücklich eingeräumt (haug:13)
+{
+  formula: "erhebliche-belastung"
+  declarations:
+    "(declare-const erhebliche-belastung Bool)": "Die G8-Schüler/-innen sind durch G8 erheblich belastet — der Nachmittagsunterricht in der elften und zwölften Klasse ist anstrengend"
+}
+(2) Sie haben trotzdem Zeit für Hobbys oder einen Nebenjob.
+{
+  formula: "zeit_fuer_hobbys"
+  declarations:
+    "(declare-const zeit_fuer_hobbys Bool)": "G8-Schüler/-innen haben trotzdem Zeit für Hobbys oder einen Nebenjob"
+}
+(3) Wenn die G8-Schüler/-innen durch G8 erheblich belastet sind und trotzdem Zeit für Hobbys oder einen Nebenjob haben, dann kommen sie mit dem Mehraufwand des Nachmittagsunterrichts im Alltag zurecht.  // unexprimierte Brückenprämisse
+{
+  formula: "(=> (and erhebliche-belastung zeit_fuer_hobbys) zurecht-kommen)"
+  declarations:
+    "(declare-const zurecht-kommen Bool)": "die G8-Schüler/-innen kommen mit dem Mehraufwand des Nachmittagsunterrichts im Alltag zurecht"
+}
+-- {"from": [1,2,3], "scheme": "Koncession und Empirie"} --
+(4) [Im Alltag zurecht kommen]: G8-Schüler/-innen kommen mit dem Mehraufwand des Nachmittagsunterrichts im Alltag zurecht.
+{
+  formula: "zurecht-kommen"
+}
+(5) Der Schuldruck lehrt G8-Schüler/-innen, ihre Zeit gut einzuteilen.
+{
+  formula: "lehrt_zeitmanagement"
+  declarations:
+    "(declare-const lehrt_zeitmanagement Bool)": "der G8-Schuldruck lehrt G8-Schüler/-innen, ihre Zeit gut einzuteilen"
+}
+(6) Wer gelernt hat, seine Zeit gut einzuteilen, dem kommt das spätestens an der Hochschule zugute, wo in noch kürzerer Zeit viel mehr Stoff zu lernen ist.  // unexprimiertes Verallgemeinerungsprinzip
+{
+  formula: "(=> lehrt_zeitmanagement zeitmanagement_nuetzt)"
+  declarations:
+    "(declare-const zeitmanagement_nuetzt Bool)": "das gelernte gute Zeitmanagement kommt den G8-Schüler/-innen später (spätestens an der Hochschule) zugute"
+}
+-- {"from": [5,6], "scheme": "Instanziierung eines Prinzips"} --
+(7) Der Druck des G8-Modells vermittelt eine Fähigkeit, die sich für die Schüler/-innen später auszahlt.
+{
+  formula: "(and lehrt_zeitmanagement zeitmanagement_nuetzt)"
+}
+(8) Wenn die G8-Schüler/-innen mit dem Mehraufwand des Nachmittagsunterrichts im Alltag zurecht kommen und der Druck des G8-Modells eine Fähigkeit vermittelt, die sich für sie später auszahlt, dann ist die Belastung der Schüler/-innen durch G8 bewältigbar.  // unexprimierte Abwägungsregel
+{
+  formula: "(=> (and zurecht-kommen zeitmanagement_nuetzt) bewaeltigbar)"
+  declarations:
+    "(declare-const bewaeltigbar Bool)": "die Belastung der Schüler/-innen durch G8 ist bewältigbar"
+}
+-- {"from": [4,7,8], "scheme": "Abwägung von Belastung und Gewinn"} --
+(9) [Belastung durch G8 bewältigbar]: Die Belastung der Schüler/-innen durch G8 ist bewältigbar.
+{
+  formula: "bewaeltigbar"
+}
+  +> [Pro-G8 These]

@@ -1,0 +1,30 @@
+/*
+  Logical reconstruction: <Geringe Vorteile von G8>.
+  Owned by reconstructor; gist defined in map.argdown.
+  Supports [Contra-G8 These].
+  Contributory bridge (RFC 0002, Decision 2): der Schritt trägt den
+  normativen Übergang zur "geringe Vorteile"-Konjunktion der
+  [Contra-G8 These]; die +>-Kante der Karte ist contributory.
+  Vorher Teil von <Bessere Alternativen zur Systementlastung> (aufgeteilt).
+*/
+
+<Geringe Vorteile von G8>
+
+(1) [Systementlastung über früheren Eintritt nicht erforderlich]: Die Sozialversicherungssysteme müssen nicht über einen früheren Schuleintritt ins Erwerbsleben entlastet werden.
+{
+  formula: "(not entlastung-erforderlich)"
+  declarations:
+    "(declare-const entlastung-erforderlich Bool)": "Die Sozialversicherungssysteme müssen über einen früheren Eintritt ins Erwerbsleben entlastet werden"
+}
+(2) Wenn die Sozialversicherungssysteme nicht über einen früheren Eintritt ins Erwerbsleben entlastet werden müssen — der Systementlastungsvorteil, einer der von G8 versprochenen Vorteile, sich also nicht einstellt —, dann hat G8 nur geringe Vorteile.  // unexprimierte normative Brücke zum "geringe Vorteile"-Konjunkt der Contra-These
+{
+  formula: "(=> (not entlastung-erforderlich) geringe-vorteile)"
+  declarations:
+    "(declare-const geringe-vorteile Bool)": "G8 hat nur geringe Vorteile"
+}
+-- {"from": [1, 2], "scheme": "Abwägung: weggefallener Anspruchsnutzen"} --
+(3) [Nur geringe Vorteile von G8]: G8 hat nur geringe Vorteile.
+{
+  formula: "geringe-vorteile"
+}
+  +> [Contra-G8 These]

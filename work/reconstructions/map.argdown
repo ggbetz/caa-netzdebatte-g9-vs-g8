@@ -1,24 +1,224 @@
 /*
-  Argument map: central claims, argument gists, dialectical structure.
+  Argument map: claims, argument gists, dialectical structure.
   Owned by: mapper. Included from main.argdown.
   Reference example: method/examples/censorship/reconstructions/map.argdown
+
+  Status: reviewed map (M7). History of earlier reconciliation decisions
+  (M2–M4): RFC 0001 and RFC 0002 (work/rfcs/).
 */
 
 /* TAGGING POLICY (mapper; argdown-mapping.md [MAP-TAGGING])
-   Colour by: profile default (spec front matter `profile`)
-   Colour tags: (set when sketching the map)
+   Colour by: side on the key issue — which thesis the node ultimately
+   supports (spec `## Map Colours`; profile `systematic`)
+   Colour tags: #pro-g8, #contra-g8
+   Tagging applies to argument nodes and thesis-rooted claims. Shared or
+   intermediate statements may stay untagged (currently: implicit premise
+   [Erhebliche Belastung ...] and 9 intermediate reconstruction claims).
 */
 
 /*******************************/
 /***      Central Claims     ***/
 /*******************************/
 
-[Stub]: This map has not been initialized yet — replace this placeholder with the project's central claims, argument gists, and argument map, following method/examples/censorship/reconstructions/map.argdown. {isInMap: false}
+[Pro-G8 These]: Die überhastet eingeführte G8-Reform darf nicht rückabgewickelt werden, sondern muss verbessert werden — durch optimierte Lehrpläne und Integration in das Konzept der Ganztagsschule. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "C-pro-g8-these"
+}
+
+[Contra-G8 These]: G8 hat ausgeprägte Nachteile und nur geringe Vorteile; der versprochene ökonomische Nutzen bleibt empirisch aus. #contra-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "C-contra-g8-these"
+}
+
+/* Implicit: the reform's promised economic benefit is not
+   asserted by either author as their own claim; kept as an implicit claim
+   node so Marcus's two refutations have a target. */
+[Ökonomischer Nutzen von G8]: G8 bringt den versprochenen ökonomischen Nutzen — jüngere Abiturient/-innen und früheren Eintritt ins Arbeitsleben. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "C-oekonomischer-nutzen"
+}
+
+/* Shared implicit premise: conceded by Haug (haug:13), asserted by Marcus
+   (marcus:17). Supports argument lines on both sides — hence untagged per
+   the tagging policy (supports neither thesis by itself). */
+[Erhebliche Belastung der G8-Schüler/-innen durch G8]: Die G8-Schüler/-innen sind durch G8 erheblich belastet — der Nachmittagsunterricht in der elften und zwölften Klasse ist anstrengend.
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "C-erhebliche-belastung"
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "C-erhebliche-belastung"
+}
 
 /*******************************/
 /***     Argument Gists      ***/
 /*******************************/
 
+/* --- Haug, pro-G8 (haug:5–29) --- */
+
+<G8 funktioniert im Osten>: Weil Schüler/-innen in Thüringen und Sachsen ihr Abitur immer schon nach acht Jahren abgelegt haben und im IQB-Ländervergleich nicht schlechter abschneiden, benachteiligt G8 die Schüler/-innen beim Lernerfolg nicht. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-g8-funktioniert-osten"
+}
+
+<Stress ist bewältigbar>: Weil G8-Schüler/-innen trotz Nachmittagsunterricht noch Zeit für Hobbys und Jobs haben und der Druck sogar Zeitmanagement lehrt, das sich an der Universität auszahlt, ist die Belastung durch G8 bewältigbar. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-stress-bewaeltigbar"
+}
+
+<Gleiche Studierfähigkeit>: Weil eine Studie des Kiel Leibniz-Instituts für die Mercator-Fondation keinen großen Unterschied — zumindest fachlich — findet, sind G8-Schüler/-innen für das Studium nicht schlechter vorbereitet als G9-Schüler/-innen. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-gleiche-studierfaehigkeit"
+}
+
+<Flickenteppich der Abschlüsse>: Weil vollständige Rückkehr, Opt-outs und Sondermodelle zu einer Flickenteppich-Landschaft führen, in der Abitur-Abschlüsse weniger vergleichbar sind und Schulwechsel erschwert werden, darf die Rückkehr zu G9 nicht ergriffen werden. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-flickenteppich-abschluesse"
+}
+
+<Lehrermangel verschärft>: Weil die Rückkehr zu G9 Lehrkräfte und Schulleitungen mit neuen Lehrplänen und Büchern belastet und ein Jahr mehr Schüler/-innen zu unterrichten sind, verschärft sie die Belastung eines Systems, das ohnehin unter akutem Lehrermangel und steigenden Abiturientenzahlen leidet. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-lehrermangel-verschaerft"
+}
+
+<Ressourcen-Argument>: Weil die Zeit und das Geld, die eine Rückkehr zu G9 kosten würde, wirksamer in die Optimierung der G8-Lehrpläne, Lehrerfortbildung und Digitalisierung investiert würden, verschwendet die Rückkehr knappe Ressourcen. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-ressourcen-rueckkehr"
+}
+
+<Ganztagsschule als Ergänzung>: Weil das Ganztagsschul-Konzept gut mit G8 zusammenpasst — Nachmittagsunterricht, Unterstützung bei den Hausaufgaben, Kooperation mit Vereinen, Entlastung der Eltern —, lässt sich G8 durch Integration in die Ganztagsschule verbessern. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-ganztagsschule-ergaenzung"
+}
+
+/* Rebuttal of the disadvantage objection; Haug partially concedes it first
+   ("G9 ist natürlich ein Entgegenkommen" — F5); one-sided branch: Marcus
+   does not make this objection. */
+<Zweite Chance für schwächere Schüler/-innen>: Weil schwächere Schüler/-innen (und Jungen) ihr Abitur an anderen Schulen nach neun Jahren ablegen oder eine Klasse wiederholen können, benachteiligt G8 sie nicht unzumutbar — die Regelung ist eine zweite Chance, kein Drama. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-zweite-chance-schwaechere"
+}
+
+/* Rebuttal of the too-young objection; concedes that few 17-year-olds know
+   what they want to become (haug:29). */
+<Gap Year statt 13. Schuljahr>: Weil ein Jahr Auszeit — Weltreise, Freiwilliges Soziales Jahr, Praktika — 17-Jährigen hilft, ihre Neigung zu finden, und nützlicher ist als ein 13. Schuljahr, ist das geringere Alter der Abiturient/-innen kein ernstes Problem. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-2-haug-pro-g8.yml:
+      - "A-gap-year-statt-13"
+}
+
+/* --- Marcus, contra-G8 (marcus:5–19) --- */
+
+/* Attributed argument (exposition, marcus:7): the reform's own economic
+   rationale, presented by Marcus as the target of his critique; no proponent
+   speaks in the covered texts. Gist restates the reconstruction's main
+   conclusion [Wettbewerbsverbesserung durch G8]; no separate map claim node. */
+<Wettbewerbsfähigkeit durch G8>: Weil deutsche Abiturient/-innen im internationalen Vergleich relativ alt sind und G8 sie jünger macht, verbessert G8 die internationale Wettbewerbsfähigkeit Deutschlands. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "A-wettbewerbsfaehigkeit-durch-g8"
+}
+
+/* Attributed argument (exposition, marcus:7): the reform's own economic
+   rationale; no proponent speaks in the covered texts. */
+<Entlastung der Sozialsysteme durch G8>: Weil G8-Schüler/-innen ein Jahr früher ins Erwerbsleben eintreten, werden die Sozialsysteme entlastet und dem Fachkräftemangel entgegengewirkt. #pro-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "A-entlastung-sozialsysteme"
+}
+
+<Wettbewerbsfähigkeit auch ohne G8>: Weil deutsche Schulabsolvent/-innen mit oder ohne G8 eine ausgezeichnete Position auf dem Arbeitsmarkt haben und andere Reformen — die Aussetzung der Wehrpflicht und die Einführung des Bachelor — die Absolvent/-innen bereits jünger gemacht haben, verbessert G8 die Wettbewerbsfähigkeit Deutschlands nicht. #contra-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "A-wettbewerbsfaehigkeit-ohne-g8"
+}
+
+<Eingespartes Jahr verpufft>: Weil die Klassenwiederholungen um rund drei Prozentpunkte gestiegen sind und G8-Absolvent/-innen später mit dem Studium beginnen und langsamer vorankommen, verpufft das durch G8 "eingesparte" Jahr großenteils. #contra-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "A-eingespartes-jahr-verpufft"
+}
+
+<Nachteile überwiegen>: Weil der gewünschte Altersvorteil sich verflüchtigt, manche Schüler/-innen auf ein Studium verzichten, der Notendurchschnitt leicht schlechter geworden ist, die Schüler/-innen weniger Freizeit haben und sich gestresster fühlen, und Eltern, Lehrkräfte wie Schüler/-innen überwiegend unzufrieden sind, hat G8 ausgeprägte Nachteile und nur geringe Vorteile. #contra-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "A-nachteile-ueberwiegen"
+}
+
+<Systementlastung nicht über früheren Eintritt erforderlich>: Weil es gezieltere Maßnahmen gibt — eine gesteuerte Migrationspolitik und stärkere Grenzen bei der Frühverrentung — und unklar ist, warum ausgerechnet die Bildungspolitik die Versäumnisse anderer Politikfelder ausgleichen muss, ist die Systementlastung nicht über einen früheren Schuleintritt ins Erwerbsleben erforderlich. #contra-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "A-systementlastung-nicht-erforderlich"
+}
+
+<Geringe Vorteile von G8>: Weil die Systementlastung nicht über einen früheren Schuleintritt ins Erwerbsleben erforderlich ist, hat G8 nur geringe Vorteile. #contra-g8
+{
+  annotation_ids:
+    work/annotations/g8g9-3-marcus-contra-g8.yml:
+      - "A-geringe-vorteile"
+}
+
 /*******************************/
 /***      Argument Map       ***/
 /*******************************/
+
+/* Shared implicit premise: supports (is a premise of) both arguments;
+   direction per the reconstructor's declared relations — the arguments use
+   the claim, they do not entail it. */
+[Erhebliche Belastung der G8-Schüler/-innen durch G8]
+  +> <Stress ist bewältigbar>
+  +> <Nachteile überwiegen>
+
+[Pro-G8 These]
+  <+ <G8 funktioniert im Osten>
+  <+ <Stress ist bewältigbar>
+  <+ <Gleiche Studierfähigkeit>
+  <+ <Flickenteppich der Abschlüsse>
+  <+ <Lehrermangel verschärft>
+  <+ <Ressourcen-Argument>
+  <+ <Ganztagsschule als Ergänzung>
+  <+ <Zweite Chance für schwächere Schüler/-innen>
+  <+ <Gap Year statt 13. Schuljahr>
+
+/* Economic rationale of the reform: targeted by Marcus's refutations. */
+[Ökonomischer Nutzen von G8]
+  <- [Contra-G8 These]
+  <- <Eingespartes Jahr verpufft>
+  <+ <Wettbewerbsfähigkeit durch G8>
+    <- <Wettbewerbsfähigkeit auch ohne G8>
+  <+ <Entlastung der Sozialsysteme durch G8>
+    <- <Eingespartes Jahr verpufft>
+    <- <Systementlastung nicht über früheren Eintritt erforderlich>
+
+[Contra-G8 These]
+  <+ <Nachteile überwiegen>
+  <+ <Geringe Vorteile von G8>

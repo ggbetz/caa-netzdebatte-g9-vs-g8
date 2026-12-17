@@ -1,0 +1,55 @@
+---
+source: corpus/g8g9-1-van-ackeren-hintergrund.md
+---
+- kind: section
+  id: S-historie-schulzeit-bis-abitur
+  title: Historische Entwicklung der Schulzeit bis zum Abitur
+  regex: '^# Vom G8 zum G9'
+  summary: Überblick über die Dauer der Gymnasialschulzeit vom frühen 19. Jahrhundert über die Ausdehnung auf 13 Jahre, die NS-Kürzung auf acht Jahre, die getrennten Entwicklungen in West und Ost nach 1945 bis zur Regelung der Kultusministerkonferenz über Schulstunden statt Schuljahre. Enthält Titel, Quellenangabe und die Leitfrage des Überblickstextes.
+- kind: section
+  id: S-einfuehrung-g8
+  title: Flächendeckende Einführung von G8 ab dem Jahrtausendwechsel
+  regex: '^Ab dem Jahrtausendwechsel'
+  summary: Beschreibt die fast bundesweite Einführung der verkürzten Schulzeit und ihre Begründungen (Herzog-Rede, internationale Wettbewerbsfähigkeit, Entlastung der Sozialsysteme, vermeintlich ineffektive Lernzeit, TIMSS-Befunde). Konstatiert, dass sich kein einheitliches G8-Modell etablierte und Kürzungen unterschiedlich verteilt waren.
+- kind: section
+  id: S-gymnasium-jahrgangsanteil-debatte
+  title: Gymnasium als dominierende Schulform und G8-Debatte
+  regex: '^## Gymnasien haben'
+  summary: Verbindet die wachsende quantitative und soziale Bedeutung des Gymnasiums mit der ab 2011 einsetzenden, von Elterninitiativen getragenen G8-Kritik und den folgenden Rückkehr- und Wahloptionen einzelner Länder. Untergliedert sich in drei Absätze.
+  children:
+    - kind: section
+      id: S-alternative-wege-soziale-oeffnung
+      title: Alternative Wege zum Abitur und soziale Zusammensetzung
+      regex: '^In vielen Bundesländern gibt es'
+      summary: Alternative Schulformen haben sich als Motor sozialer Öffnung auf dem Weg zum Abitur erwiesen, während sich am Gymnasium der Anteil Jugendlicher aus Familien mit hohem Status weiter erhöht hat; das Gymnasium bindet bundesweit den größten Jahrgangsanteil und zieht entsprechend große elterliche Aufmerksamkeit auf seine zeitliche Struktur.
+    - kind: section
+      id: S-g8-kritik-elterninitiativen
+      title: Elterngetriebene G8-Kritik ab den doppelten Abiturjahrgängen
+      regex: '^Vor allem mit den ersten doppelten'
+      summary: Mit den doppelten Abiturjahrgängen 2011–2013 setzte eine von Elterninitiativen angestoßene Kritik an G8 ein, die sich auf Lernqualität, Persönlichkeitsentwicklung, Studien- und Berufsorientierung, Leistungsdruck und Familienbelastung richtet; die wachsende Heterogenität der Gymnasiastinnen und Gymnasiasten verschärfe die Situation.
+    - kind: section
+      id: S-rueckkehr-zu-g9
+      title: Länderentscheidungen für Wahloptionen und Rückkehr zu G9
+      regex: '^Einige Länder \(u\.a\. Baden-Württemberg'
+      summary: Mehrere Länder führten G8-/G9-Wahloptionen ein oder kehren zu G9 zurück, teils durch dieselben Parteien, die G8 beschlossen hatten; die Entscheidungen realisierten vor allem Wahlkampf-Ankündigungen und waren nicht evidenzbasiert, da die G8-Einführung nicht systematisch wissenschaftlich begleitet wurde.
+- kind: section
+  id: S-reform-der-reform
+  title: Befundlage und Kosten einer Reform der Reform
+  regex: '^## Eine Reform der Reform'
+  summary: Stellt die empirischen Untersuchungen zu G8 und G9 vor, die mehrheitlich keine grundsätzlichen Unterschiede zeigen, und problematisiert die immensen Kosten der Rückkehr zu G9 angesichts parallel laufender Bildungsaufgaben. Untergliedert sich in zwei Absätze.
+  children:
+    - kind: section
+      id: S-empirische-befunde-g8-g9
+      title: Empirische Befunde zu G8 und G9
+      regex: '^Mittlerweile gibt es einige Untersuchungen'
+      summary: Untersuchungen zu den doppelten Abiturjahrgängen zeigen mehrheitlich keine grundsätzlichen, konsistenten Unterschiede zwischen G8- und G9-Schüler/-innen; der Hauptunterschied ist das geringere Alter der Abiturient/-innen, wobei Deutschland international keine Sonderrolle einnimmt.
+    - kind: section
+      id: S-kosten-reform-der-reform
+      title: Kosten und Belastungen der Rückkehr zu G9
+      regex: '^Insgesamt lässt sich festhalten'
+      summary: Die G8-Reform hatte weder einen besonders negativen noch einen großen positiven Effekt; die Kosten der Rückkehr zu G9 sind immens und treffen die Schulen parallel zu Inklusion, Ganztagsschulausbau und Digitalisierung, sodass fraglich bleibt, ob alle Aufgaben gleichermaßen gut bewältigt werden können.
+- kind: section
+  id: S-fussnoten
+  title: Fußnoten
+  regex: '^## Fußnoten'
+  summary: Quellen- und Literaturangaben zu den im Text referenzierten TIMSS-Studien und den Schüleranteilsdaten des Statistischen Bundesamts; ohne eigenes argumentatives Anliegen.

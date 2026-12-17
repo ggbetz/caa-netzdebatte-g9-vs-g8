@@ -1,0 +1,47 @@
+/*
+  Logical reconstruction: <G8 funktioniert im Osten>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Prämissen (1)-(3) schließen kontrastiv auf (4); Brückenregel (5) trägt
+  den normativen Schritt zur These.
+*/
+
+<G8 funktioniert im Osten> {implicit_premises: [3, 5]}
+
+(1) Gymnasiast/-innen in den neuen Bundesländern — etwa in Thüringen und Sachsen — machen ihr Abitur seit jeher in acht Jahren (= G8).
+{
+  formula: "ost_g8"
+  declarations:
+    "(declare-const ost_g8 Bool)": "Gymnasiast/-innen in Thüringen und Sachsen machen ihr Abitur durchgehend in acht Jahren (G8)"
+}
+(2) Im IQB-Ländervergleich schneiden Schüler/-innen aus Thüringen und Sachsen nicht schlechter ab als ihre Mitstreiter/-innen in anderen Bundesländern.
+{
+  formula: "(not ost_schlechter)"
+  declarations:
+    "(declare-const ost_schlechter Bool)": "die Schüler/-innen der durchgehend G8-praktizierenden Bundesländer (Thüringen, Sachsen) schneiden im IQB-Ländervergleich schlechter ab als die übrigen"
+}
+(3) Wenn ein Bundesland das Abitur nach acht Jahren durchgehend praktiziert und das die Schüler/-innen beim Lernerfolg benachteiligt, dann schneiden dessen Schüler/-innen im Ländervergleich schlechter ab als die übrigen.  // unexprimiertes Kontrastivprinzip, auf die G8-Länder instanziiert
+{
+  formula: "(=> (and ost_g8 g8_benachteiligt) ost_schlechter)"
+  declarations:
+    "(declare-const g8_benachteiligt Bool)": "das Abitur nach acht Jahren (G8) benachteiligt die Schüler/-innen beim Lernerfolg"
+}
+-- {"from": [1,2,3], "scheme": "Kontrastiver empirischer Schluss"} --
+(4) G8 benachteiligt die Schüler/-innen beim Lernerfolg nicht.
+{
+  formula: "(not g8_benachteiligt)"
+}
+(5) Wenn eine Reform den Lernerfolg der Schüler/-innen nicht benachteiligt, dann ist das kein Grund, sie rückabzuwickeln — sie ist dann vielmehr zu verbessern statt rückabzuwickeln.  // unexprimiertes Brückenregel
+{
+  formula: "(=> (not g8_benachteiligt) pro-g8-bleibt)"
+  declarations:
+    "(declare-const pro-g8-bleibt Bool)": "die G8-Reform darf nicht rückabgewickelt werden, sondern muss verbessert werden (eine Rückabwicklung ist nicht gerechtfertigt, vielmehr ist eine Verbesserung geboten)"
+}
+-- {"from": [4,5], "scheme": "Instanziierung eines Prinzips"} --
+(6) [G8 nicht rückabwickeln, sondern verbessern]: Die G8-Reform darf nicht rückabgewickelt werden, sondern muss verbessert werden.
+{
+  formula: "pro-g8-bleibt"
+}
+  +> [Pro-G8 These]
+{
+  formula: "pro-g8-bleibt"
+}

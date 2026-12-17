@@ -1,0 +1,56 @@
+/*
+  Logical reconstruction: <Systementlastung nicht über früheren Eintritt erforderlich>.
+  Owned by reconstructor; gist defined in map.argdown.
+  Attacks the premise of <Entlastung der Sozialsysteme durch G8>.
+  [Systementlastung über früheren Eintritt nicht erforderlich] ist als Negation von
+  [Systementlastung über früheren Eintritt erforderlich] formalisiert.
+  Vorher Teil von <Bessere Alternativen zur Systementlastung> (aufgeteilt).
+*/
+
+<Systementlastung nicht über früheren Eintritt erforderlich> {implicit_premises: [3, 5]}
+
+(1) Andere Politikmaßnahmen wie eine gezieltere Migrationspolitik und eine stärkere Einschränkung von unnötigen Frühverrentungen könnten die Sozialversicherungssysteme deutlich besser entlasten.
+{
+  formula: "alternative-massnahmen-besser"
+  declarations:
+    "(declare-const alternative-massnahmen-besser Bool)": "Andere Politikmaßnahmen (gezieltere Migrationspolitik, stärkere Einschränkung von Frühverrentungen) könnten die Sozialversicherungssysteme deutlich besser entlasten"
+}
+(2) Es ist nicht klar, warum ausgerechnet die Bildungspolitik die Versäumnisse in anderen Politikfeldern beheben muss.
+{
+  formula: "unklar-bildungspolitik"
+  declarations:
+    "(declare-const unklar-bildungspolitik Bool)": "Es ist nicht klar, warum ausgerechnet die Bildungspolitik die Versäumnisse in anderen Politikfeldern beheben muss"
+}
+(3) Wenn es andere Politikmaßnahmen gibt, die die Sozialversicherungssysteme deutlich besser entlasten könnten, und es unklar ist, warum ausgerechnet die Bildungspolitik die Versäumnisse anderer Politikfelder beheben muss, dann ist ein früherer Eintritt ins Erwerbsleben kein geeigneter Weg, um die Sozialversicherungssysteme zu entlasten.  // unexprimierte Brückenprämisse
+{
+  formula: "(=> (and alternative-massnahmen-besser unklar-bildungspolitik) (not geeigneter-weg))"
+  declarations:
+    "(declare-const geeigneter-weg Bool)": "Ein früherer Eintritt ins Erwerbsleben ist ein geeigneter Weg, um die Sozialversicherungssysteme zu entlasten"
+}
+-- {"from": [1, 2, 3], "scheme": "Instanziierung eines Prinzips"} --
+(4) [Kein geeigneter Entlastungsweg]: Ein früherer Schuleintritt ins Erwerbsleben ist kein geeigneter Weg, um die Sozialversicherungssysteme zu entlasten.
+{
+  formula: "(not geeigneter-weg)"
+}
+  -> <Entlastung der Sozialsysteme durch G8>
+(5) Wenn ein früherer Schuleintritt ins Erwerbsleben kein geeigneter Weg ist, um die Sozialversicherungssysteme zu entlasten, dann müssen die Sozialversicherungssysteme nicht über einen früheren Schuleintritt ins Erwerbsleben entlastet werden.  // unexprimierte Brückenprämisse
+{
+  formula: "(=> (not geeigneter-weg) (not entlastung-erforderlich))"
+  declarations:
+    "(declare-const entlastung-erforderlich Bool)": "Die Sozialversicherungssysteme müssen über einen früheren Eintritt ins Erwerbsleben entlastet werden"
+}
+-- {"from": [4, 5], "scheme": "Instanziierung eines Prinzips"} --
+(6) [Systementlastung über früheren Eintritt nicht erforderlich]: Die Sozialversicherungssysteme müssen nicht über einen früheren Schuleintritt ins Erwerbsleben entlastet werden.
+{
+  formula: "(not entlastung-erforderlich)"
+}
+
+/*
+  Declared logical relation grounding the map edge:
+  the conclusion is the exact contradictory of premise (3) of
+  <Entlastung der Sozialsysteme durch G8> ("... müssen über einen
+  früheren Eintritt ... entlastet werden").
+*/
+[Systementlastung über früheren Eintritt nicht erforderlich]
+  -> [Systementlastung über früheren Eintritt erforderlich]
+     {formula: "entlastung-erforderlich"}

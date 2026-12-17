@@ -1,0 +1,76 @@
+/*
+  Logical reconstruction: <Nachteile überwiegen>.
+  Owned by reconstructor; gist defined in map.argdown.
+  Inherits RFC 0001: narrow [Contra-G8 These] as conclusion target.
+  Der Formierungsschluss hat eine explizite Brückenprämisse (5), die
+  Abwägungsregel steht als (8); daher implicit_premises: [5, 8].
+*/
+
+<Nachteile überwiegen> {implicit_premises: [5, 8]}
+
+(1) Durch G8 haben sich einige Abiturient/-innen gegen ein Studium entschieden.
+{
+  formula: "entschieden-gegen-studium"
+  declarations:
+    "(declare-const entschieden-gegen-studium Bool)": "Durch G8 haben sich einige Abiturient/-innen gegen ein Studium entschieden"
+}
+(2) Der Notendurchschnitt beim Abitur hat sich durch G8 leicht verschlechtert.
+{
+  formula: "noten-verschlechtert"
+  declarations:
+    "(declare-const noten-verschlechtert Bool)": "Der Notendurchschnitt beim Abitur hat sich durch G8 leicht verschlechtert"
+}
+(3) [Erhebliche Belastung der G8-Schüler/-innen durch G8]: Die G8-Schüler/-innen sind durch G8 erheblich belastet — der Nachmittagsunterricht in der elften und zwölften Klasse ist anstrengend.  // geteilte Prämisse, definiert in stress-ist-bewaeltigbar.argdown als Prämisse (1); hier mit der Freizeit-/Stress-Komponente (marcus, haug) zusammengelesen
+{
+  formula: "erhebliche-belastung"
+  declarations:
+    "(declare-const erhebliche-belastung Bool)": "Die G8-Schüler/-innen sind durch G8 erheblich belastet — der Nachmittagsunterricht in der elften und zwölften Klasse ist anstrengend"
+}
+(4) Eltern, Lehrkräfte und Schüler/-innen sind mit G8 größtenteils unzufrieden.
+{
+  formula: "unzufrieden"
+  declarations:
+    "(declare-const unzufrieden Bool)": "Eltern, Lehrkräfte und Schüler/-innen sind mit G8 größtenteils unzufrieden"
+}
+(5) Wenn G8 einige Abiturient/-innen vom Studium abhält, den Notendurchschnitt beim Abitur verschlechtert, die G8-Schüler/-innen erheblich belastet und die Beteiligten größtenteils unzufrieden macht, dann entfaltet G8 erhebliche nachteilige Wirkungen.  // unexprimierte Brückenprämisse (Zusammenfassung der Befunde)
+{
+  formula: "(=> (and entschieden-gegen-studium noten-verschlechtert erhebliche-belastung unzufrieden) erhebliche-nachteile)"
+  declarations:
+    "(declare-const erhebliche-nachteile Bool)": "G8 entfaltet erhebliche nachteilige Wirkungen"
+}
+-- {"from": [1, 2, 3, 4, 5], "scheme": "Aufzählung empirischer Befunde"} --
+(6) [Erhebliche nachteilige Wirkungen]: G8 entfaltet erhebliche nachteilige Wirkungen.
+{
+  formula: "erhebliche-nachteile"
+}
+(7) Der erwünschte Altersvorsprung schmilzt dahin: der durch G8 versprochene ökonomische Nutzen bleibt empirisch aus.
+{
+  formula: "(not oeko-nutzen)"
+  declarations:
+    "(declare-const oeko-nutzen Bool)": "G8 erbringt den versprochenen ökonomischen Nutzen"
+}
+(8) Wenn eine Reform erhebliche nachteilige Wirkungen entfaltet und ihr versprochener Nutzen empirisch ausbleibt, dann hat sie ausgeprägte Nachteile und nur geringe Vorteile.  // unexprimierte Abwägungsregel
+{
+  formula: "(=> (and erhebliche-nachteile (not oeko-nutzen)) (and ausgepraegte-nachteile geringe-vorteile))"
+  declarations:
+    "(declare-const ausgepraegte-nachteile Bool)": "G8 hat ausgeprägte Nachteile"
+    "(declare-const geringe-vorteile Bool)": "G8 hat nur geringe Vorteile"
+}
+-- {"from": [6, 7, 8], "scheme": "Abwägung von Nachteilen und Nutzen"} --
+(9) [Contra-G8 These]: G8 hat ausgeprägte Nachteile und nur geringe Vorteile; der versprochene ökonomische Nutzen bleibt empirisch aus.
+{
+  formula: "(and ausgepraegte-nachteile geringe-vorteile (not oeko-nutzen))"
+}
+  -> [Ökonomischer Nutzen von G8]
+     {formula: "oeko-nutzen"}
+
+/* grounded map edge (map.argdown:196): the thesis denies the promised benefit */
+[Contra-G8 These]
+  -> [Ökonomischer Nutzen von G8]
+
+/* Geteilte Prämisse über beide Positionen hinweg (implizit, den G8-Kritiker/-innen
+   zugeschrieben: von Marcus behauptet, marcus:17; von Haug ausdrücklich eingeräumt,
+   haug:13 — definiert in stress-ist-bewaeltigbar.argdown als Prämisse (1)).
+   Verbindet die Pro- mit der Contra-Komponente der Karte. */
+[Erhebliche Belastung der G8-Schüler/-innen durch G8]
+  +> <Nachteile überwiegen>
