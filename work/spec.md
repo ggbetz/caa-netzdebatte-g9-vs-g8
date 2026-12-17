@@ -1,22 +1,14 @@
 ---
 title: Reconstruction Requirements Specification (RRS)
-subtitle: "Project: <PROJECT_TITLE>"
+subtitle: "Project: Netzdebatte — Abitur G8 oder G9?"
 owner: governance-steward
 profile: systematic
-formalize: selected  # selected | all — see "Normative Rationality Standard"
+formalize: all  # selected | all — see "Normative Rationality Standard"
 approve_breaking_changes: false  # true: breaking changes wait for principal approval (set by the principal only)
 screening: {enabled: true}  # screens run in review via just all-screen (RFC 0012)
 ---
 
-<!--
-This boilerplate is a complete, valid specification (the "systematic"
-profile) — the project runs with it as shipped. To tailor it, run the
-optional onboarding agent before content work starts: it interviews the
-principal (onboard-project skill) and compiles their choices into this
-file and the project charter (work/rfcs/0000-project-charter.md). Once
-content work exists, spec
-changes go through the governance-steward's RFC route instead.
--->
+<!-- Tailored by onboarding; decisions and follow-ups in work/rfcs/0000-project-charter.md. Spec changes go through the governance-steward's RFC route. -->
 
 <!-- FRAMEWORK ZONE (onboarding-immutable): from here to the PROJECT
 SPECIFICATION heading, this file defines the formal framework — artifact
@@ -123,7 +115,7 @@ This project treats core arguments as aiming at deductively valid inferences in 
 An inference is considered correct if, after suitable reconstruction, the conclusion is a deductive consequence of the premises, and no premise is redundant.
 
 *Formalization coverage* (front matter `formalize`, typed in `method/schemas/spec.cue`)
-`selected`: which arguments are formalized follows the scale and exactness requirements below; formalization checks apply to every argument that carries formulas and skip the others. (`all` would require every reconstructed argument to be fully formalized.)
+`all`: every reconstructed argument is fully formalized; formalization checks apply to all of them.
 
 
 ## Documentation
@@ -152,16 +144,17 @@ update them accordingly.
 ## Scope Requirements
 
 *Scope of Annotations*
-- All primary texts shall be covered.
-- Arguments and claims are annotated as spans where they are mapped; the rest of the texts is covered by sections.
+- The position texts of the corpus shall be covered (`g8g9-2-haug-pro-g8.md`, `g8g9-3-marcus-contra-g8.md`).
+- The background text (`g8g9-1-van-ackeren-hintergrund.md`) is not covered by the CAA: it carries no argument or claim annotations, and it is not mapped or reconstructed. Like every corpus file, it is partitioned into sections in its annotation file (framework check: `just annotation-lint`); agents may consult it to clarify ambiguities and to identify implicit premises of the position texts.
+- Arguments and claims are annotated as spans where they are mapped; the rest of the covered texts is covered by sections.
 
 *Scope of Argument Map*
-- All arguments and claims directly or indirectly related to key issues and topics shall be mapped.
+- All arguments and claims directly or indirectly related to key issues and topics shall be mapped. The key issues and topics are identified in the argumentative synopsis (`work/synopsis.md`) and revised there as the analysis progresses.
+- The coverage target is the whole covered corpus: both position texts are analysed as one target, with all their argumentative material feeding into the single, connected map; there are no partial or per-text coverage targets.
 - Argumentative material related to auxiliary topics may be omitted. 
 
 *Scope of Logical Reconstructions*
-- Main arguments in argument map are logically reconstructed.
-- Auxiliary arguments in map that are judged to be of minor relevance do not have to be reconstructed in standard form.
+- All arguments in the argument map are logically reconstructed in standard form; no argument is exempted from reconstruction as of minor relevance.
 
 
 ## Scale Requirements
@@ -173,11 +166,10 @@ update them accordingly.
 
 *Scale of Argument Map*
 - The map aims at a fine-scale representation of the key claims and central arguments.
-- More coarse-scale mapping and higher level of aggregation is permitted for other arguments.
+- All mapped arguments are represented at fine scale; coarse-scale mapping and higher levels of aggregation are not used.
 
 *Scale of Logical Reconstruction*
-- Fine-scale analysis is required for select key arguments, with intermediate conclusions where appropriate, and consistent formalizations.
-- More coarse-scale analysis without intermediate conclusions and formalizations is permitted for other reconstructed arguments.
+- Fine-scale analysis is required for all reconstructed arguments, with intermediate conclusions where appropriate, and consistent formalizations.
 
 
 ## Exactness Requirements (Precision)
@@ -189,8 +181,7 @@ update them accordingly.
 - Highly precise argument maps are required, with carefully worded gists and propositions, and a precise layout of attack and support relations.
 
 *Exactness of Logical Reconstructions*
-- High precision analyses for select key arguments are required, with careful formalizations and precisely worded gists, premises, and conclusions.
-- Less precise reconstructions of other arguments are acceptable.
+- High precision analyses are required for all reconstructed arguments, with careful formalizations and precisely worded gists, premises, and conclusions.
 
 
 ## Accuracy Requirements
@@ -208,6 +199,10 @@ update them accordingly.
 - Generally, logical reconstructions should prioritize systematic over exegetic accuracy: inferential correctness, overall plausibility, and attributability (coherence with text) of premises and conclusions is more important than textual traceability and verbatim fidelity.
 - Logical reconstructions should introduce inference steps and provide formalizations in function of and as appropriate for the argument's systematic complexity and difficulty (avoiding logical over-engineering).
 
+
+## Map Colours
+
+The argument map colours show pros and cons: whether an argument supports (pro) or attacks (contra) the central claims of the debate. No further group tags are fixed; the mapper chooses the concrete colour scheme.
 
 ## Alignment Requirements
 

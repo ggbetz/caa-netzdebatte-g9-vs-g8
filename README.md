@@ -2,14 +2,96 @@
 
 <img src="docs/assets/logo.png" alt="Argunauts logo" width="120"/>
 
-# Argunauts: [YOUR_PROJECT_TITLE]
+# Argunauts: Abitur — G8 or G9? (bpb Netzdebatte, 2018) — Systematic CAA
 
-[![ci](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml)
+[![ci](https://github.com/ggbetz/caa-netzdebatte-g9-vs-g8/actions/workflows/ci.yml/badge.svg)](https://github.com/ggbetz/caa-netzdebatte-g9-vs-g8/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-[![Open in GitHub Codespaces](https://img.shields.io/badge/open%20in-Codespaces-24292f?logo=github)](https://codespaces.new/debatelab/argunauts-starter)
+[![Open in GitHub Codespaces](https://img.shields.io/badge/open%20in-Codespaces-24292f?logo=github)](https://codespaces.new/ggbetz/caa-netzdebatte-g9-vs-g8)
 [![Built with argunauts-starter](https://img.shields.io/badge/built%20with-argunauts--starter-6f42c1)](https://github.com/debatelab/argunauts-starter)
 
 </div>
+
+## About this repository
+
+A systematic comprehensive argumentation analysis (CAA) of the German debate on how long the *Gymnasium* should take: eight years to the *Abitur* (G8, the "Turbo-Abitur") or nine (G9). The corpus is the online debate [*Abitur: G8 oder G9?*](https://www.bpb.de/) in the *Netzdebatte* of the German Federal Agency for Civic Education (bpb.de, 2018): a pro and a contra piece, plus a background article. Built with the [argunauts-starter template](https://github.com/debatelab/argunauts-starter).
+
+<details>
+<summary><b>The debate.</b> Kristin Haug argues that G8 should be kept and improved instead of reversed; Jan Marcus argues that G8 has clear disadvantages and few benefits. A background article by Isabell van Ackeren sets out the history and the evidence. Three German Markdown transcriptions, about 2,540 words in all.</summary>
+
+- [`g8g9-2-haug-pro-g8.md`](corpus/g8g9-2-haug-pro-g8.md): Kristin Haug, *Wir dürfen G8 nicht aufgeben* (Pro G8), bpb.de, 24 April 2018; 755 words.
+- [`g8g9-3-marcus-contra-g8.md`](corpus/g8g9-3-marcus-contra-g8.md): Prof. Jan Marcus, *G8 hat klare Nachteile* (Contra G8), bpb.de, 3 July 2018; 433 words.
+- [`g8g9-1-van-ackeren-hintergrund.md`](corpus/g8g9-1-van-ackeren-hintergrund.md): Isabell van Ackeren, *Vom G8 zum G9 und zurück?* (Hintergrund), bpb.de, 11 July 2018; 1,351 words. Context only: it is not annotated, mapped or reconstructed (see *Setup*).
+
+All three appeared in bpb.de's *Die Netzdebatte: Abitur: G8 oder G9?* under CC BY-SA 3.0 DE. Each transcription keeps the title, a byline line with source and licence, the lead, the section headings and the footnotes.
+
+- *Pro G8 (Haug):* G8 works in the East German states and leaves students no worse prepared for university; its stress is bearable and teaches time management. Returning to G9 is costly and fragments the school system; the money is better spent improving G8 curricula and all-day schools.
+- *Contra G8 (Marcus):* G8 was introduced for economic reasons that do not hold up: German graduates compete well anyway, and much of the saved year is lost to repeated grades and later university starts. Meanwhile G8 brings more stress, less free time, slightly worse grades and widespread dissatisfaction.
+
+</details>
+
+<details>
+<summary><b>Setup.</b> The <i>systematic</i> profile, tailored in onboarding: the background text is context only, every mapped argument is reconstructed and formalized, at fine scale and high precision throughout. The map's colours show pro and contra.</summary>
+
+The spec is [`work/spec.md`](work/spec.md); decisions and the principal's answers are recorded in the [project charter](work/rfcs/0000-project-charter.md). Changes from the profile defaults:
+
+```diff
+-formalize: selected
++formalize: all
+
+ *Scope of Annotations*
+-- All primary texts shall be covered.
++- The position texts of the corpus shall be covered (Haug, Marcus).
++- The background text (van Ackeren) is not covered by the CAA: it carries no argument or claim annotations, and it is not mapped or reconstructed. Agents may consult it to clarify ambiguities and to identify implicit premises of the position texts.
+
+ *Scope of Argument Map*
++- The coverage target is the whole covered corpus: both position texts are analysed as one target, feeding into a single, connected map.
+
+ *Scope of Logical Reconstructions*
+-- Main arguments in argument map are logically reconstructed.
+-- Auxiliary arguments in map that are judged to be of minor relevance do not have to be reconstructed in standard form.
++- All arguments in the argument map are logically reconstructed in standard form.
+
+ *Scale of Argument Map*
+-- More coarse-scale mapping and higher level of aggregation is permitted for other arguments.
++- All mapped arguments are represented at fine scale.
+
+ *Scale of Logical Reconstruction*
+-- Fine-scale analysis is required for select key arguments, with intermediate conclusions where appropriate, and consistent formalizations.
++- Fine-scale analysis is required for all reconstructed arguments, with intermediate conclusions where appropriate, and consistent formalizations.
+
+ *Exactness of Logical Reconstructions*
+-- High precision analyses for select key arguments are required, with careful formalizations and precisely worded gists, premises, and conclusions.
++- High precision analyses are required for all reconstructed arguments, with careful formalizations and precisely worded gists, premises, and conclusions.
+
++## Map Colours
++The argument map colours show pros and cons: whether an argument supports (pro) or attacks (contra) the central claims of the debate.
+```
+
+</details>
+
+<details>
+<summary><b>Results.</b> <i>[TODO: one-sentence summary of the run: status of checks and milestones, size of map, reconstructions and formalizations, model and duration.]</i></summary>
+
+<!-- TODO: fill in after checking the analysis, following the reference README:
+- status: `just all-validate`, milestones in work/plan.md, review-lead's verdict
+- **Structure.** central claims and main lines of argument (link the RFCs)
+- **Size.** arguments, claims, supports/attacks, components; reconstructed and formalized arguments
+- **Run.** sessions, duration, models; logs in runs/
+- known weaknesses, measured against the spec -->
+
+*[TODO]*
+
+</details>
+
+<!-- TODO: argument map image
+[![Argument map of the G8/G9 debate](docs/assets/argument-map.png)](docs/assets/argument-map.png)
+
+*Argument map rendered from [`work/reconstructions/main.argdown`](work/reconstructions/main.argdown). …*
+-->
+
+**Licence note.** The corpus texts were published by the German Federal Agency for Civic Education (bpb.de) under [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/), with authorship as given above. They are not covered by this repository's AGPL-3.0 licence. Showcase bundles attached to this repository's GitHub releases (the analysis in `work/` and the run logs in `runs/`) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for the corpus text they quote, which remains under CC BY-SA 3.0 DE.
+
+---
 
 A team of AI agents that analyses the argumentation in your texts. You put source texts in `corpus/`; the agents produce, in `work/`:
 
