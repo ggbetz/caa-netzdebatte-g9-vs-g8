@@ -1,0 +1,20 @@
+# Showcase metadata (RFC 0015 §3).
+title: Should Germany keep the eight-year Gymnasium (G8) or return to nine years (G9)?
+summary: >-
+  Systematic CAA of the two position pieces in the bpb Netzdebatte "Abitur: G8
+  oder G9?" (bpb.de, 2018): Kristin Haug argues that G8 should be kept and
+  improved, Jan Marcus that it has clear disadvantages and few benefits. A
+  background article by Isabell van Ackeren is consulted as context only.
+topics: [education, school policy, Gymnasium, Abitur, Germany]
+language: de
+authors: [{ name: Gregor Betz, role: principal }]
+# License of the analysis in the bundle (annotations, maps, reconstructions,
+# verdicts). Not the corpus: quoted spans stay under CC BY-SA 3.0 DE.
+license: CC-BY-4.0
+corpus:
+  g8g9-1-van-ackeren-hintergrund.md:
+    citation: 'Isabell van Ackeren. "Vom G8 zum G9 und zurück?". bpb.de, Die Netzdebatte: Abitur: G8 oder G9? (Hintergrund), 11 July 2018. CC BY-SA 3.0 DE.'
+  g8g9-2-haug-pro-g8.md:
+    citation: 'Kristin Haug. "Wir dürfen G8 nicht aufgeben". bpb.de, Die Netzdebatte: Abitur: G8 oder G9? (Pro G8), 24 April 2018. CC BY-SA 3.0 DE.'
+  g8g9-3-marcus-contra-g8.md:
+    citation: 'Jan Marcus. "G8 hat klare Nachteile". bpb.de, Die Netzdebatte: Abitur: G8 oder G9? (Contra G8), 3 July 2018. CC BY-SA 3.0 DE.'
