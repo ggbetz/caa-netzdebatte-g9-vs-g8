@@ -70,24 +70,24 @@ The spec is [`work/spec.md`](work/spec.md); decisions and the principal's answer
 </details>
 
 <details>
-<summary><b>Results.</b> <i>[TODO: one-sentence summary of the run: status of checks and milestones, size of map, reconstructions and formalizations, model and duration.]</i></summary>
+<summary><b>Results.</b> Complete run: all checks pass and all milestones are closed. The map has two central claims (pro and contra G8), 16 arguments and 27 claims; all 16 arguments are reconstructed, formalized and checked with Z3. One unattended run with GLM-5.3-Flash and GLM-5.3, about 45 minutes.</summary>
 
-<!-- TODO: fill in after checking the analysis, following the reference README:
-- status: `just all-validate`, milestones in work/plan.md, review-lead's verdict
-- **Structure.** central claims and main lines of argument (link the RFCs)
-- **Size.** arguments, claims, supports/attacks, components; reconstructed and formalized arguments
-- **Run.** sessions, duration, models; logs in runs/
-- known weaknesses, measured against the spec -->
+`just all-validate` passes (0 errors, 0 warnings), all milestones in [`work/plan.md`](work/plan.md) are closed, and the review-lead judged the spec met.
 
-*[TODO]*
+- **Structure.** Two central claims, *[Pro-G8 These]* (Haug: keep and improve G8) and *[Contra-G8 These]* (Marcus: pronounced disadvantages, minor advantages) ([RFC 0001](work/rfcs/0001-central-claims-and-interpretive-choices-m3.md), [RFC 0002](work/rfcs/0002-review-decisions-m7-opposition-compatibility-contributory-plus-edges-factive-rationales.md)). Haug's nine arguments support her thesis; Marcus attacks the reform's economic rationale and argues that its disadvantages outweigh its advantages.
+- **Size.** The [map](work/reconstructions/map.argdown) has 16 arguments and 27 claims, 38 supports and 7 attacks, in one component. All 16 arguments are [reconstructed](work/reconstructions/arguments/) and formalized.
+- **Run.** One unattended run (58 agent sessions, about 45 minutes): GLM-5.3-Flash at low effort for the workers, GLM-5.3 at medium effort for the project-manager and the review-lead; logs in [`runs/`](runs/).
+
+Known weaknesses, measured against the spec's demand for high precision and fine scale:
+
+- **An artificial link between the two sides.** The texts are independent op-eds, so the agents connected them through an invented shared premise, *[Erhebliche Belastung der G8-Schüler/-innen durch G8]*, which supports arguments on both sides. Haug concedes only that afternoon lessons are "anstrengend", and the node hides the real clash: her "trotzdem Zeit für Hobbys" against Marcus's "weniger Freizeit". Other claim-level clashes (study preparation vs. worse grades and fewer students going to university) are not mapped either: all 7 attacks sit in the economic cluster.
+- **Blunt bridging premises.** Pro arguments reach the full policy thesis through their own implicit bridge premises, e.g. in *G8 funktioniert im Osten*: "Wenn eine Reform den Lernerfolg nicht benachteiligt, dann ist sie zu verbessern statt rückabzuwickeln." Such an argument entails the whole thesis by fiat, and the Z3 checks prove little. A finer reconstruction would let each argument conclude what its evidence supports (e.g. "G8 doesn't harm learning outcomes") and argue the step to the policy once.
 
 </details>
 
-<!-- TODO: argument map image
-[![Argument map of the G8/G9 debate](docs/assets/argument-map.png)](docs/assets/argument-map.png)
+[![Argument map of the G8/G9 debate](docs/assets/argument-map.svg)](docs/assets/argument-map.svg)
 
-*Argument map rendered from [`work/reconstructions/main.argdown`](work/reconstructions/main.argdown). …*
--->
+*Argument map rendered from [`work/reconstructions/main.argdown`](work/reconstructions/main.argdown) as SVG, with the Argdown pipeline behind `just map-export`. Filled nodes are arguments (orange: pro G8; purple: contra G8), white nodes claims; green arrows are supports, red arrows attacks.*
 
 **Licence note.** The corpus texts were published by the German Federal Agency for Civic Education (bpb.de) under [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/), with authorship as given above. They are not covered by this repository's AGPL-3.0 licence. Showcase bundles attached to this repository's GitHub releases (the analysis in `work/` and the run logs in `runs/`) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for the corpus text they quote, which remains under CC BY-SA 3.0 DE.
 
